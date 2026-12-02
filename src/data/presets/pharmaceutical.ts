@@ -25,6 +25,25 @@ const CLOSURE_ULTRA_LOC_38: ClosureDrawing = {
 };
 
 /**
+ * 28mm-400 Ultra-Loc outer CM-8447 (2.9 g) over inner MJ-0423 (2.5 g), rev D
+ * 3/28/2018, for 28-400 SPI plastic and GPI glass finishes. Outer OD at line
+ * "X" over the decoration and at the skirt bottom; skirt depth is "H". 140
+ * grooves .006 deep; push-and-turn instructions printed on the top.
+ */
+const CLOSURE_ULTRA_LOC_28: ClosureDrawing = {
+  source: '28mm-400 Ultra-Loc outer CM-8447 + inner MJ-0423, rev D (PP, 2.9 g + 2.5 g)',
+  topDiameter: 1.319 * INCH,
+  bottomDiameter: 1.366 * INCH,
+  height: 0.644 * INCH,
+  bottomBandHeight: 0,
+  ribCount: 140,
+  ribDepth: 0.006 * INCH,
+  skirtDepth: 0.394 * INCH,
+  topPictorial: 'push-and-turn',
+  material: 'PP',
+};
+
+/**
  * Bayer HealthCare AG drawing 17478, 90cc square wide mouth packer, L38 SP400
  * finish (1 turn of thread, 6 TPI). Min wall .021 in.
  */
@@ -95,6 +114,7 @@ export const PHARMACEUTICAL_BOTTLES: StockBottleSpec[] = [
     height: 54.38,
     neckFinish: '28-400',
     drawing: DRAWING_45_SQUARE,
+    closure: CLOSURE_ULTRA_LOC_28,
     capStyle: 'child-resistant',
   },
   {
