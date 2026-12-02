@@ -3,11 +3,11 @@
  * Renders a 3D bottle mesh based on bottle parameters
  */
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { Html } from '@react-three/drei';
+import { Html, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
-import { Bottle, ClosureDrawing, CollarDrawing, DrawingProfile, LabelArtwork } from '@/types';
+import { Bottle, BottleModel, ClosureDrawing, CollarDrawing, DrawingProfile, LabelArtwork } from '@/types';
 import { useStore } from '@/store';
 import { profileTop, sectionPoint } from '@/services/drawingProfile';
 import {
@@ -96,19 +96,31 @@ export default function Bottle3D({
   
   const dims = bottle.dimensions;
 
-  if (bottle.profile) {
+  if (bottle.model || bottle.profile) {
+    const finishTop = bottle.model ? bottle.model.finishTop : profileTop(bottle.profile!);
     return (
       <group ref={meshRef} position={position} onClick={handleClick}>
-        <DrawingBottle
-          profile={bottle.profile}
-          closure={bottle.closure}
-          collar={bottle.collar}
-          label={bottle.label}
-          bodyColor={bottle.bodyColor}
-          capColor={bottle.capColor}
-          opacity={opacity}
-          dimmed={dimmed}
-        />
+        {bottle.model ? (
+          <ModelBottle
+            model={bottle.model}
+            closure={bottle.closure}
+            bodyColor={bottle.bodyColor}
+            capColor={bottle.capColor}
+            opacity={opacity}
+            dimmed={dimmed}
+          />
+        ) : (
+          <DrawingBottle
+            profile={bottle.profile!}
+            closure={bottle.closure}
+            collar={bottle.collar}
+            label={bottle.label}
+            bodyColor={bottle.bodyColor}
+            capColor={bottle.capColor}
+            opacity={opacity}
+            dimmed={dimmed}
+          />
+        )}
         {isSelected && (
           <mesh rotation={[-Math.PI / 2, 0, 0]}>
             <ringGeometry args={[dims.diameter / 2 + 5, dims.diameter / 2 + 8, 32]} />
@@ -120,9 +132,7 @@ export default function Bottle3D({
             center
             position={[
               0,
-              profileTop(bottle.profile) +
-                (bottle.closure ? bottle.closure.height - bottle.closure.skirtDepth : 0) +
-                20,
+              finishTop + (bottle.closure ? bottle.closure.height - bottle.closure.skirtDepth : 0) + 20,
               0,
             ]}
           >
@@ -314,6 +324,72 @@ export function DrawingBottle({
   );
 }
 
+/** Bottle from supplier CAD, with the closure seated on the finish. */
+function ModelBottle({
+  model,
+  closure,
+  bodyColor,
+  capColor,
+  opacity,
+  dimmed,
+}: {
+  model: BottleModel;
+  closure?: ClosureDrawing;
+  bodyColor: string;
+  capColor: string;
+  opacity: number;
+  dimmed: boolean;
+}) {
+  const material = useMemo(
+    () =>
+      new THREE.MeshPhysicalMaterial({
+        color: bodyColor,
+        roughness: 0.55,
+        metalness: 0,
+        clearcoat: 0.05,
+        sheen: 0.3,
+        sheenRoughness: 0.8,
+        transparent: opacity < 1,
+        opacity,
+        depthWrite: !dimmed,
+        side: THREE.DoubleSide,
+      }),
+    [bodyColor, opacity, dimmed]
+  );
+
+  return (
+    <group>
+      <Suspense fallback={null}>
+        <CadMesh url={model.url} material={material} castShadow={!dimmed} />
+      </Suspense>
+      {closure && (
+        <group position={[0, model.finishTop - closure.skirtDepth, 0]}>
+          <ClosureModel closure={closure} color={capColor} opacity={dimmed ? opacity : 1} />
+        </group>
+      )}
+    </group>
+  );
+}
+
+/** Every mesh in a GLB converted from STEP, drawn with one material. */
+function CadMesh({ url, material, castShadow }: { url: string; material: THREE.Material; castShadow: boolean }) {
+  const { scene } = useGLTF(url);
+  const geometries = useMemo(() => {
+    const out: THREE.BufferGeometry[] = [];
+    scene.traverse((o) => {
+      if ((o as THREE.Mesh).isMesh) out.push((o as THREE.Mesh).geometry);
+    });
+    return out;
+  }, [scene]);
+  return (
+    <>
+      {geometries.map((geometry, i) => (
+        <mesh key={i} geometry={geometry} material={material} castShadow={castShadow} receiveShadow />
+      ))}
+    </>
+  );
+}
+
 /** Printed wrap label on the bottle wall. */
 function LabelModel({
   profile,
@@ -478,6 +554,14 @@ export function ClosureModel({
       }),
     [color, opacity, faded]
   );
+
+  if (closure.model) {
+    return (
+      <Suspense fallback={null}>
+        <CadMesh url={closure.model.url} material={material} castShadow={!faded} />
+      </Suspense>
+    );
+  }
 
   return (
     <group>

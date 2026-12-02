@@ -2,9 +2,10 @@
  * Pharmaceutical Portfolio drawing bottles.
  */
 
-import { Bottle, ClosureDrawing } from '@/types';
+import { Bottle, BottleModel, ClosureDrawing } from '@/types';
 import { BottleDrawingSpec, INCH } from '@/services/drawingProfile';
 import { StockBottleSpec, buildStockBottles } from '@/data/presets/myerstownStock';
+import { VolumeCalculator } from '@/services/volumeCalculator';
 
 /**
  * 38mm-400 Ultra-Loc outer CM-8609 (4.1 g) over Argus-Loc inner MJ-0425
@@ -68,6 +69,82 @@ export const PHARMACEUTICAL_BOTTLES: StockBottleSpec[] = [
   },
 ];
 
+/**
+ * 28 mm push-and-turn outer shells from STEP (07/01/2026), each with the
+ * push-and-turn graphic on the top: T1 flat top with four raised grip arcs and
+ * the graphic debossed, T2 dished top with a raised rim and the graphic raised.
+ * Both 36.4 OD × 18.17 tall; skirt ID 31.7 leaves room for an inner threaded
+ * cap that is not in the files. Shell + top insert 5.3 cm³ (≈ 4.8 g PP).
+ */
+const CAP_28_SHELL: Omit<ClosureDrawing, 'source' | 'model'> = {
+  topDiameter: 36.4,
+  bottomDiameter: 36.2,
+  height: 18.17,
+  bottomBandHeight: 0,
+  ribCount: 24,
+  ribDepth: 0.25,
+  // Deck underside 14.4 above the skirt bottom, resting on an inner cap ~1.6
+  // above the lip: the skirt ends at the bottle's neck-to-shoulder blend
+  skirtDepth: 12.8,
+  topPictorial: 'push-and-turn',
+  material: 'PP',
+};
+
+const CLOSURE_T1_28: ClosureDrawing = {
+  ...CAP_28_SHELL,
+  source: 'T1 28 cap with graphic, STEP 07/01/2026 (flat top, grip arcs)',
+  model: { source: 'T1_28_Cap_withGraphic_07012026 (1).STEP', url: '/models/t1-28-cap.glb' },
+};
+
+const CLOSURE_T2_28: ClosureDrawing = {
+  ...CAP_28_SHELL,
+  topDiameter: 36.35,
+  source: 'T2 28 cap with graphic, STEP 07/01/2026 (dished top)',
+  model: { source: 'T2_28_Cap_withGraphic_07012026.STEP', url: '/models/t2-28-cap.glb' },
+};
+
+/**
+ * Transformer 38cc bottle from STEP (Rhino 7.16), 2 mm wall. Rounded
+ * rectangular body 47.9 × 34.7, tapering in towards the shoulder on the wide
+ * faces; 54.43 tall. Finish: neck 25.0 OD, bore 21.0, one thread to 27.5 OD
+ * running 1.5–7.5 below the lip. Solid 15.34 cm³ (≈ 14.6 g HDPE).
+ */
+const TRANSFORMER_38: BottleModel = {
+  source: 'Transformer_38cc_bottle_2mm_wall.stp',
+  url: '/models/transformer-38cc-bottle.glb',
+  finishTop: 54.43,
+  capacity: 43.3,
+  surfaceArea: 80.6,
+};
+
+function buildTransformerBottles(template?: Partial<Bottle>): Bottle[] {
+  return [
+    { name: 'Transformer 38 cc + T1 cap', closure: CLOSURE_T1_28 },
+    { name: 'Transformer 38 cc + T2 cap', closure: CLOSURE_T2_28 },
+  ].map(({ name, closure }) => {
+    const [bottle] = buildStockBottles(
+      [{ name, capacity: 38, plasticWeight: 14.6, diameter: 47.89, height: 54.43, neckFinish: '28 mm (T 27.5)', closure, capStyle: 'child-resistant' }],
+      'pharmaceutical',
+      { ...template, shape: 'oval' }
+    );
+    bottle.dimensions = {
+      ...bottle.dimensions,
+      widthRatio: 0.73,
+      neckDiameter: 27.5,
+      neckHeight: 13,
+      baseDiameter: 47.89,
+      wallThickness: 2,
+    };
+    bottle.model = TRANSFORMER_38;
+    bottle.volume = VolumeCalculator.calculate(bottle);
+    bottle.surfaceArea = VolumeCalculator.calculateSurfaceArea(bottle);
+    return bottle;
+  });
+}
+
 export function buildPharmaceuticalBottles(template?: Partial<Bottle>): Bottle[] {
-  return buildStockBottles(PHARMACEUTICAL_BOTTLES, 'pharmaceutical', template);
+  return [
+    ...buildStockBottles(PHARMACEUTICAL_BOTTLES, 'pharmaceutical', template),
+    ...buildTransformerBottles(template),
+  ];
 }

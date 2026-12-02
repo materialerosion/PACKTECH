@@ -99,6 +99,8 @@ export interface Bottle {
   closure?: ClosureDrawing;
   /** Second component snapped over the shoulder (2-piece bottles). */
   collar?: CollarDrawing;
+  /** Supplier CAD, rendered in place of the profile or parametric shape. */
+  model?: BottleModel;
   label?: LabelArtwork;
 
   // Calculated values
@@ -163,6 +165,25 @@ export interface DrawingProfile {
   };
 }
 
+/**
+ * Mesh converted from a STEP file with `scripts/step-to-glb.mjs`: axis on +y,
+ * centred on the axis, y = 0 at the lowest point.
+ */
+export interface CadModel {
+  /** STEP file name in `cad-source/`. */
+  source: string;
+  /** GLB under `public/`. */
+  url: string;
+}
+
+export interface BottleModel extends CadModel {
+  /** Base to the top of the finish (mm); the closure seats here. */
+  finishTop: number;
+  /** Measured on the CAD solid: brimful mL and outside surface cm². */
+  capacity: number;
+  surfaceArea: number;
+}
+
 /** Closure geometry traced from a 2D drawing (mm). */
 /**
  * Oval shroud snapped over the bottle shoulder: lofted straight from an
@@ -203,6 +224,8 @@ export interface ClosureDrawing {
   /** Embossed instruction graphic in place of text. */
   topPictorial?: 'push-and-turn';
   material: string;
+  /** Supplier CAD with y = 0 at the bottom of the skirt, drawn in place of the shell. */
+  model?: CadModel;
   /** Defaults to a knurled child-resistant shell. */
   style?: 'child-resistant' | 'flip-top';
   flipTop?: {
