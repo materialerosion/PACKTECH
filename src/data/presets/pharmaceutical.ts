@@ -55,7 +55,48 @@ const DRAWING_90_SQUARE: BottleDrawingSpec = {
   pushUp: { depth: 0.078 * INCH, diameter: 1.2 * INCH },
 };
 
+/**
+ * Bayer drawing 11991, 45 cc square bottle, new supplier drawing 2017-06-20,
+ * 28-400 finish (section A-A). The second front view is across the corners:
+ * 46.10 there with 35.71 across flats gives the R5.3 plan corner. Min wall .79.
+ */
+const DRAWING_45_SQUARE: BottleDrawingSpec = {
+  source: 'Bayer drawing 11991, 45 cc square bottle, 28-400',
+  bodyDiameter: 35.71, // across flats; 46.10 across corners
+  squareCorner: 5.3,
+  height: 54.38,
+  baseRadius: 4.75,
+  // Shoulder and neck heights not dimensioned: scaled off the front views
+  shoulderRadius: 5.3,
+  squareShoulderCornerStart: 34,
+  neckDiameter: 24.99,
+  neckCollarHeight: 2.2,
+  beadDiameter: 28.83,
+  beadHeight: 2.24,
+  finishHeight: 10.16,
+  threadDiameter: 27.38,
+  rootDiameter: 24.99,
+  boreDiameter: 21.44,
+  threadStart: 1.17,
+  lipRadius: 0.5,
+  threadPitch: INCH / 6,
+  threadTurns: 1,
+  labelPanel: { fromBase: 4.75, height: 29.5 },
+  // Recessed base panel per the bottom view; depth not dimensioned
+  pushUp: { depth: 1.5, diameter: 24 },
+};
+
 export const PHARMACEUTICAL_BOTTLES: StockBottleSpec[] = [
+  {
+    name: '45 cc Square Bottle',
+    capacity: 45,
+    plasticWeight: 8,
+    diameter: 35.71,
+    height: 54.38,
+    neckFinish: '28-400',
+    drawing: DRAWING_45_SQUARE,
+    capStyle: 'child-resistant',
+  },
   {
     name: '90 cc Square Packer',
     capacity: 90,
