@@ -11,6 +11,7 @@ import { buildWestMercuryBottles } from '@/data/presets/westMercury';
 import { buildAfrinBottle } from '@/data/presets/afrin';
 import { buildAsteproBottles } from '@/data/presets/astepro';
 import { buildAmapharmPetBottles } from '@/data/presets/amapharmPet';
+import { buildPharmaceuticalBottles } from '@/data/presets/pharmaceutical';
 import { closureLabel } from '@/services/portfolioService';
 import { FolderPlus, Plus, Trash2, Package } from 'lucide-react';
 
@@ -41,6 +42,7 @@ export default function PortfolioManager() {
       { bottle: buildAfrinBottle(), group: 'Nasal spray drawing' },
       ...buildAsteproBottles().map((bottle) => ({ bottle, group: 'Astepro 2-piece drawing' })),
       ...buildAmapharmPetBottles().map((bottle) => ({ bottle, group: 'Amapharm PET drawing' })),
+      ...buildPharmaceuticalBottles().map((bottle) => ({ bottle, group: 'Pharmaceutical drawing' })),
     ],
     []
   );

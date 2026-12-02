@@ -151,6 +151,12 @@ export interface DrawingProfile {
    */
   oval?: {
     depthRatio: number;
+    /**
+     * Rounded-square section in place of the ellipse: plan-view corner radius
+     * ÷ half-width across flats. The profile runs along the flats, `endY` is
+     * the shoulder start at the corners and `faceY` on the flats.
+     */
+    cornerRatio?: number;
     neckRadius: number;
     /** `power` 1 makes a straight cone all round; by default the faces roll over. */
     shoulder?: { bodyRadius: number; endY: number; faceY: number; topY: number; power?: number };
