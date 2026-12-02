@@ -12,7 +12,6 @@ import PortfolioManager from '../lineup-builder/PortfolioManager';
 import BatchEditor from '../lineup-builder/BatchEditor';
 import HeroBottleEditor from '../lineup-builder/HeroBottleEditor';
 import SeriesSelector from '../comparison-mode/SeriesSelector';
-import PresetLibrary from '../presets/PresetLibrary';
 import ExportPanel from '../export/ExportPanel';
 import FillSimulatorControls from '../fill-simulator/FillSimulatorControls';
 
@@ -73,8 +72,6 @@ export default function Sidebar() {
         );
       case 'comparison':
         return <SeriesSelector />;
-      case 'presets':
-        return <PresetLibrary />;
       case 'export':
         return <ExportPanel />;
       case 'fill':

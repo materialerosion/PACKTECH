@@ -91,7 +91,7 @@ export default function MainContent() {
     [compSeries1, compSeries2]
   );
 
-  const isComparisonView = ui.activeTab === 'comparison' && compareSides.length > 0;
+  const isComparisonView = ui.activeTab === 'comparison';
   const isFillView = ui.activeTab === 'fill';
 
   return (
@@ -102,7 +102,11 @@ export default function MainContent() {
           /* Comparison view replaces 3D viewport */
           <Suspense fallback={<LoadingSpinner />}>
             <div className="w-full h-full overflow-auto p-6 space-y-6">
-              {view === 'dimensions' ? (
+              {compareSides.length === 0 ? (
+                <div className="text-sm text-gray-500 text-center py-12">
+                  Pick a portfolio and the bottles to compare in the sidebar.
+                </div>
+              ) : view === 'dimensions' ? (
                 <PortfolioDimensionComparison sides={compareSides} sideIndex={compareSideIndex} units={units} />
               ) : view === 'closures' ? (
                 <ClosureComparison sides={compareSides} sideIndex={compareSideIndex} units={units} />

@@ -26,6 +26,7 @@ export default function HeroBottleEditor() {
     if (!activeSeries) return;
     const compare = useCompareSelection.getState();
     compare.setPortfolio('A', activeSeries.id);
+    compare.setBottles('A', null);
     compare.setView('closures');
     setActiveTab('comparison');
   };
