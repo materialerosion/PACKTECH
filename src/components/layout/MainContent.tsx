@@ -20,6 +20,7 @@ const ComparisonChart = lazy(() => import('../comparison-mode/ComparisonChart'))
 const ComparisonTable = lazy(() => import('../comparison-mode/ComparisonTable'));
 const AnalysisReport = lazy(() => import('../comparison-mode/AnalysisReport'));
 const PortfolioDimensionComparison = lazy(() => import('../comparison-mode/PortfolioDimensionComparison'));
+const ClosureComparison = lazy(() => import('../comparison-mode/ClosureComparison'));
 
 const MIN_PANEL_HEIGHT = 120;
 const MAX_PANEL_HEIGHT = 500;
@@ -103,6 +104,8 @@ export default function MainContent() {
             <div className="w-full h-full overflow-auto p-6 space-y-6">
               {view === 'dimensions' ? (
                 <PortfolioDimensionComparison sides={compareSides} sideIndex={compareSideIndex} units={units} />
+              ) : view === 'closures' ? (
+                <ClosureComparison sides={compareSides} sideIndex={compareSideIndex} units={units} />
               ) : !coverage || !compSeries1 || !compSeries2 ? (
                 <div className="text-sm text-gray-500 text-center py-12">
                   Fill coverage needs bottles picked on both sides.

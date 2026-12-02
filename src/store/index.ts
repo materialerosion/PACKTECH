@@ -26,8 +26,10 @@ import {
   GenerationConfig,
   DEFAULT_GENERATION_CONFIG,
   Product,
+  BOTTLE_WHITE,
 } from '@/types';
 import { VolumeCalculator } from '@/services/volumeCalculator';
+import { buildPharmaceuticalBottles } from '@/data/presets/pharmaceutical';
 import { BottleGenerationService } from '@/services/bottleGenerationService';
 import { ComparisonService } from '@/services/comparisonService';
 import { HeadspaceResult } from '@/services/headspaceService';
@@ -269,9 +271,6 @@ export const useStore = create<Store>()(
           ...bottleData.dimensions,
         } as BottleDimensions;
         
-        // Default body color: light blue for boston-round, white for others
-        const defaultBodyColor = shape === 'boston-round' ? '#9696FF' : '#FFFFFF';
-
         const bottle: Bottle = {
           id,
           name: bottleData.name || `Bottle ${Object.keys(get().bottles).length + 1}`,
@@ -279,7 +278,7 @@ export const useStore = create<Store>()(
           dimensions,
           capStyle: bottleData.capStyle || 'screw-cap',
           capColor: bottleData.capColor || '#FFFFFF',
-          bodyColor: bottleData.bodyColor || defaultBodyColor,
+          bodyColor: bottleData.bodyColor || BOTTLE_WHITE,
           material: bottleData.material || 'HDPE',
           opacity: bottleData.opacity ?? 1,
           labelZones: bottleData.labelZones || [],
@@ -865,6 +864,23 @@ export const useStore = create<Store>()(
     {
       name: 'pack2-storage',
       storage: createJSONStorage(() => localStorage),
+      version: 1,
+      migrate: (persisted, version) => {
+        const state = persisted as Partial<AppState>;
+        if (version < 1) {
+          // Every bottle shown white; CAD bottles pick up fields added since they were saved
+          const presetModels = new Map(
+            buildPharmaceuticalBottles().flatMap((b) => (b.model ? [[b.model.url, b.model] as const] : []))
+          );
+          const refresh = (b: Bottle) => {
+            b.bodyColor = BOTTLE_WHITE;
+            if (b.model) b.model = { ...b.model, ...presetModels.get(b.model.url) };
+          };
+          Object.values(state.bottles ?? {}).forEach(refresh);
+          Object.values(state.bottleSeries ?? {}).forEach((s) => s.bottles.forEach(refresh));
+        }
+        return state as AppState;
+      },
       partialize: (state) => ({
         bottles: state.bottles,
         lineups: state.lineups,

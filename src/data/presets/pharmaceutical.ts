@@ -174,6 +174,8 @@ const TRANSFORMER_38: BottleModel = {
   source: 'Transformer_38cc_bottle_2mm_wall.stp',
   url: '/models/transformer-38cc-bottle.glb',
   finishTop: 54.43,
+  // 28 mm closures are 6 TPI
+  threadPitch: INCH / 6,
   capacity: 43.3,
   surfaceArea: 80.6,
 };

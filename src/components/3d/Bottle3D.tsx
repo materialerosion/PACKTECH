@@ -18,7 +18,10 @@ import {
   createLabelGeometry,
   createProfileBodyGeometry,
   createThreadGeometry,
+  createCapThreadGeometry,
 } from './drawingGeometry';
+import { APPLY_SECONDS, useClosureView } from './closureView';
+import { closureLabel } from '@/services/portfolioService';
 
 interface Bottle3DProps {
   bottle: Bottle;
@@ -27,11 +30,14 @@ interface Bottle3DProps {
   showMeasurements?: boolean;
   /** Render as a faded ghost behind a hero bottle. */
   dimmed?: boolean;
+  /** The hero: closure callout, X-ray and screw-on animation. */
+  hero?: boolean;
   /** Replaces the default click behaviour (making the bottle the active library bottle). */
   onSelect?: () => void;
 }
 
 const DIMMED_OPACITY = 0.12;
+const XRAY_OPACITY = 0.22;
 
 export default function Bottle3D({ 
   bottle, 
@@ -39,6 +45,7 @@ export default function Bottle3D({
   isSelected = false,
   showMeasurements = false,
   dimmed = false,
+  hero = false,
   onSelect,
 }: Bottle3DProps) {
   const meshRef = useRef<THREE.Group>(null);
@@ -108,6 +115,7 @@ export default function Bottle3D({
             capColor={bottle.capColor}
             opacity={opacity}
             dimmed={dimmed}
+            live={hero}
           />
         ) : (
           <DrawingBottle
@@ -119,6 +127,14 @@ export default function Bottle3D({
             capColor={bottle.capColor}
             opacity={opacity}
             dimmed={dimmed}
+            live={hero}
+          />
+        )}
+        {hero && bottle.closure && (
+          <ClosureCallout
+            label={closureLabel(bottle)}
+            x={Math.max(bottle.closure.topDiameter, bottle.closure.bottomDiameter) / 2}
+            y={finishTop - bottle.closure.skirtDepth + bottle.closure.height * 0.5}
           />
         )}
         {isSelected && (
@@ -255,6 +271,7 @@ export function DrawingBottle({
   capColor,
   opacity,
   dimmed,
+  live = false,
 }: {
   profile: DrawingProfile;
   closure?: ClosureDrawing;
@@ -264,9 +281,12 @@ export function DrawingBottle({
   capColor: string;
   opacity: number;
   dimmed: boolean;
+  /** Follow the closure view (X-ray, screw-on). */
+  live?: boolean;
 }) {
   const body = useMemo(() => createProfileBodyGeometry(profile), [profile]);
   const thread = useMemo(() => createThreadGeometry(profile), [profile]);
+  const capThread = useMemo(() => (live ? createCapThreadGeometry(profile) : null), [profile, live]);
 
   // Satin blow-moulded HDPE rather than glossy plastic
   const material = useMemo(
@@ -316,11 +336,92 @@ export function DrawingBottle({
         </group>
       )}
       {closure && (
-        <group position={[0, profileTop(profile) - closure.skirtDepth, 0]}>
-          <ClosureModel closure={closure} color={capColor} opacity={dimmed ? opacity : 1} />
-        </group>
+        <SeatedClosure
+          closure={closure}
+          seatY={profileTop(profile) - closure.skirtDepth}
+          color={capColor}
+          opacity={dimmed ? opacity : 1}
+          live={live}
+          pitch={profile.thread?.pitch}
+          travel={profile.thread ? profile.thread.endY - profile.thread.startY + profile.thread.pitch / 2 : undefined}
+          capThread={capThread}
+        />
       )}
     </group>
+  );
+}
+
+/**
+ * Closure on the finish. Live (hero) closures follow the closure view: lifted
+ * by `travel` and turned back along the thread when not seated, see-through
+ * in X-ray, with the internal cap thread drawn.
+ */
+function SeatedClosure({
+  closure,
+  seatY,
+  color,
+  opacity,
+  live,
+  pitch,
+  travel,
+  capThread,
+}: {
+  closure: ClosureDrawing;
+  seatY: number;
+  color: string;
+  opacity: number;
+  live: boolean;
+  pitch?: number;
+  travel?: number;
+  /** Internal thread in bottle coordinates for the seated closure. */
+  capThread?: THREE.BufferGeometry | null;
+}) {
+  const progress = useClosureView((s) => (live ? s.progress : 1));
+  const xray = useClosureView((s) => live && s.xray);
+
+  useFrame((_, delta) => {
+    if (!live) return;
+    const s = useClosureView.getState();
+    if (!s.playing) return;
+    const next = s.progress + delta / APPLY_SECONDS;
+    useClosureView.setState(next >= 1 ? { progress: 1, playing: false } : { progress: next });
+  });
+
+  const lift = pitch && travel ? (1 - progress) * travel : 0;
+  const turn = pitch ? (lift / pitch) * Math.PI * 2 : 0;
+  const capOpacity = xray ? XRAY_OPACITY : opacity;
+
+  const threadMaterial = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: new THREE.Color(color).multiplyScalar(0.85),
+        roughness: 0.5,
+        transparent: true,
+        opacity: 0.85,
+      }),
+    [color]
+  );
+
+  return (
+    <group position={[0, seatY + lift, 0]} rotation={[0, turn, 0]}>
+      <ClosureModel closure={closure} color={color} opacity={capOpacity} />
+      {xray && capThread && <mesh geometry={capThread} material={threadMaterial} position={[0, -seatY, 0]} />}
+    </group>
+  );
+}
+
+/** Label beside the hero's closure naming the closure drawing. */
+function ClosureCallout({ label, x, y }: { label: string; x: number; y: number }) {
+  return (
+    <Html position={[x + 2, y, 0]} style={{ pointerEvents: 'none' }} zIndexRange={[10, 0]}>
+      <div className="flex items-center -translate-y-1/2">
+        <div className="w-8 h-px bg-amber-400" />
+        <div className="bg-slate-900/90 text-white px-2 py-1 rounded shadow text-[11px] font-medium whitespace-nowrap border-l-2 border-amber-400">
+          <span className="text-amber-300 uppercase tracking-wider text-[9px] block leading-tight">Closure</span>
+          {label}
+        </div>
+      </div>
+    </Html>
   );
 }
 
@@ -332,6 +433,7 @@ function ModelBottle({
   capColor,
   opacity,
   dimmed,
+  live = false,
 }: {
   model: BottleModel;
   closure?: ClosureDrawing;
@@ -339,6 +441,7 @@ function ModelBottle({
   capColor: string;
   opacity: number;
   dimmed: boolean;
+  live?: boolean;
 }) {
   const material = useMemo(
     () =>
@@ -363,9 +466,15 @@ function ModelBottle({
         <CadMesh url={model.url} material={material} castShadow={!dimmed} />
       </Suspense>
       {closure && (
-        <group position={[0, model.finishTop - closure.skirtDepth, 0]}>
-          <ClosureModel closure={closure} color={capColor} opacity={dimmed ? opacity : 1} />
-        </group>
+        <SeatedClosure
+          closure={closure}
+          seatY={model.finishTop - closure.skirtDepth}
+          color={capColor}
+          opacity={dimmed ? opacity : 1}
+          live={live}
+          pitch={model.threadPitch}
+          travel={model.threadPitch ? model.threadPitch * 1.5 : undefined}
+        />
       )}
     </group>
   );

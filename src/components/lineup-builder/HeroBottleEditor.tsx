@@ -5,14 +5,30 @@
  * Closures uploaded with the portfolio are previewed under the size tabs.
  */
 
+import { useEffect } from 'react';
 import { useStore, useActiveSeries } from '@/store';
 import { LayoutGrid } from 'lucide-react';
+import { closureLabel } from '@/services/portfolioService';
+import { useClosureView } from '@/components/3d/closureView';
+import { useCompareSelection } from '@/components/comparison-mode/compareSelection';
 import IndividualEditor from './IndividualEditor';
 import ClosureGallery from './ClosureGallery';
+import HeroClosurePanel from './HeroClosurePanel';
 
 export default function HeroBottleEditor() {
-  const { ui, setHeroBottle } = useStore();
+  const { ui, setHeroBottle, setActiveTab } = useStore();
   const activeSeries = useActiveSeries();
+  const resetClosureView = useClosureView((s) => s.reset);
+
+  useEffect(() => resetClosureView(), [ui.heroBottleId, resetClosureView]);
+
+  const compareClosures = () => {
+    if (!activeSeries) return;
+    const compare = useCompareSelection.getState();
+    compare.setPortfolio('A', activeSeries.id);
+    compare.setView('closures');
+    setActiveTab('comparison');
+  };
 
   if (!activeSeries || activeSeries.bottles.length === 0) {
     return (
@@ -48,16 +64,22 @@ export default function HeroBottleEditor() {
                 <span className="block text-[10px] text-gray-500 truncate">
                   {bottle.dimensions.diameter.toFixed(2)} mm · {bottle.dimensions.neckFinish}
                 </span>
+                <span className="block text-[10px] text-amber-700 truncate" title={closureLabel(bottle)}>
+                  {closureLabel(bottle)}
+                </span>
               </button>
             );
           })}
         </div>
       </div>
 
+      {hero && <HeroClosurePanel bottle={hero} />}
+
       <ClosureGallery
         bottles={activeSeries.bottles}
         heroBottle={hero}
         onSelectBottle={(id) => setHeroBottle(id)}
+        onCompare={compareClosures}
       />
 
       {hero ? (

@@ -6,7 +6,7 @@
 import { create } from 'zustand';
 
 export type CompareUnits = 'mm' | 'in';
-export type CompareView = 'dimensions' | 'coverage';
+export type CompareView = 'dimensions' | 'closures' | 'coverage';
 export type CompareSide = 'A' | 'B';
 
 interface SidePick {

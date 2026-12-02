@@ -74,15 +74,42 @@ class HelixCurve extends THREE.Curve<THREE.Vector3> {
     super();
   }
 
+  // Right-hand: rises turning anticlockwise seen from above
   getPoint(t: number, target = new THREE.Vector3()): THREE.Vector3 {
     const turns = (this.endY - this.startY) / this.pitch;
     const angle = this.phase + t * turns * Math.PI * 2;
     return target.set(
       Math.cos(angle) * this.radius,
       this.startY + t * (this.endY - this.startY),
-      Math.sin(angle) * this.radius
+      -Math.sin(angle) * this.radius
     );
   }
+}
+
+/**
+ * The closure's internal thread for a seated closure, in bottle coordinates:
+ * the same helix as the finish thread, half a pitch lower so it sits under it,
+ * standing in from the skirt wall.
+ */
+export function createCapThreadGeometry(profile: DrawingProfile): THREE.BufferGeometry | null {
+  const thread = profile.thread;
+  if (!thread) return null;
+  const clearance = 0.25;
+  const depth = thread.crestRadius - thread.rootRadius;
+  const tube = Math.max(depth * 0.45, 0.3);
+  const starts = thread.starts ?? 1;
+  const shift = thread.pitch / 2;
+  const helices = Array.from({ length: starts }, (_, k) => {
+    const curve = new HelixCurve(
+      thread.crestRadius + clearance - tube,
+      thread.startY - shift,
+      thread.endY - shift,
+      thread.pitch,
+      (k / starts) * Math.PI * 2
+    );
+    return new THREE.TubeGeometry(curve, 160, tube, 8, false);
+  });
+  return helices.length === 1 ? helices[0] : mergeGeometries(helices);
 }
 
 export function createThreadGeometry(profile: DrawingProfile): THREE.BufferGeometry | null {

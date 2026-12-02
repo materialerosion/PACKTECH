@@ -78,6 +78,9 @@ export interface LabelArtwork {
   finish?: 'gloss' | 'matte';
 }
 
+/** Body colour for every bottle: white HDPE. */
+export const BOTTLE_WHITE = '#FFFFFF';
+
 export interface Bottle {
   id: string;
   name: string;
@@ -179,6 +182,8 @@ export interface CadModel {
 export interface BottleModel extends CadModel {
   /** Base to the top of the finish (mm); the closure seats here. */
   finishTop: number;
+  /** Thread lead (mm), for screwing the closure on. */
+  threadPitch?: number;
   /** Measured on the CAD solid: brimful mL and outside surface cm². */
   capacity: number;
   surfaceArea: number;
