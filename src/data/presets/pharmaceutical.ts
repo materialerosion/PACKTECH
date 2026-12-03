@@ -205,9 +205,72 @@ function buildTransformerBottles(template?: Partial<Bottle>): Bottle[] {
   });
 }
 
+/**
+ * Lynkuet "Remarkable" from STEP: two solid bodies, the outside of the bottle
+ * and of its cap, with no wall, cavity or neck finish modelled. Bottle is a
+ * rounded square 48.0 × 48.0 over the flats (Ø52.3 across the corners),
+ * 52.36 to the shoulder land, which is Ø34.8 and flat where the cap sits.
+ * Outside volume 95.37 cm³ and area 108.3 cm², so a 0.5–1.0 mm wall leaves
+ * 90–84 mL; capacity is the nominal 90 cc. Cap is a plain Ø37.4 × 13.84
+ * cylinder with chamfered edges.
+ */
+const CLOSURE_LYNKUET: ClosureDrawing = {
+  source: 'Lynkuet Remarkable cap, STEP (outside only, no thread)',
+  model: { source: 'Lynkuet Remarkable .stp', url: '/models/lynkuet-cap.glb' },
+  topDiameter: 37.38,
+  bottomDiameter: 37.38,
+  height: 13.84,
+  bottomBandHeight: 0,
+  ribCount: 0,
+  ribDepth: 0,
+  // Rests on the shoulder land; the neck it covers is not in the file
+  skirtDepth: 0,
+  material: 'PP',
+};
+
+const LYNKUET_90: BottleModel = {
+  source: 'Lynkuet Remarkable .stp',
+  url: '/models/lynkuet-90cc-bottle.glb',
+  finishTop: 52.36,
+  capacity: 90,
+  surfaceArea: 108.3,
+};
+
+function buildLynkuetBottle(template?: Partial<Bottle>): Bottle {
+  const [bottle] = buildStockBottles(
+    [
+      {
+        name: 'Lynkuet 90 cc Remarkable',
+        capacity: 90,
+        // 108.3 cm² × ~0.8 mm × 0.955 g/cm³ HDPE; no wall in the CAD
+        plasticWeight: 8.3,
+        diameter: 48,
+        height: 52.36,
+        neckFinish: 'Not in CAD',
+        closure: CLOSURE_LYNKUET,
+        capStyle: 'screw-cap',
+      },
+    ],
+    'pharmaceutical',
+    { ...template, shape: 'packer' }
+  );
+  bottle.dimensions = {
+    ...bottle.dimensions,
+    widthRatio: 1,
+    neckDiameter: 34.8,
+    neckHeight: 4,
+    baseDiameter: 48,
+  };
+  bottle.model = LYNKUET_90;
+  bottle.volume = VolumeCalculator.calculate(bottle);
+  bottle.surfaceArea = VolumeCalculator.calculateSurfaceArea(bottle);
+  return bottle;
+}
+
 export function buildPharmaceuticalBottles(template?: Partial<Bottle>): Bottle[] {
   return [
     ...buildStockBottles(PHARMACEUTICAL_BOTTLES, 'pharmaceutical', template),
     ...buildTransformerBottles(template),
+    buildLynkuetBottle(template),
   ];
 }

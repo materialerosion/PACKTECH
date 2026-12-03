@@ -416,9 +416,8 @@ function bottleCapacity(bottle: Bottle): number {
   return Number.isFinite(fromName) ? fromName : bottle.volume;
 }
 
-function neckSize(finish: string): string {
-  const match = finish.match(/\d{2}/);
-  return match ? match[0] : finish;
+function neckSize(finish: string): string | null {
+  return finish.match(/\d{2}/)?.[0] ?? null;
 }
 
 function countBy<T extends string | number>(values: T[]): [T, number][] {
@@ -439,7 +438,7 @@ function PortfolioSummaryPanel({ bottles }: { bottles: Bottle[] }) {
       .sort((a, b) => a[0] - b[0]);
     const finishes = countBy(sorted.map((b) => b.dimensions.neckFinish))
       .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-    const neckSizes = countBy(sorted.map((b) => neckSize(b.dimensions.neckFinish)))
+    const neckSizes = countBy(sorted.flatMap((b) => neckSize(b.dimensions.neckFinish) ?? []))
       .sort((a, b) => a[0].localeCompare(b[0]));
 
     const steps = sorted.slice(1).map((b, i) => {

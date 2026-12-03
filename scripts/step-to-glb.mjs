@@ -1,21 +1,24 @@
 /**
  * Convert a STEP part into a GLB for the 3D view.
  *
- *   node scripts/step-to-glb.mjs <in.step> <out.glb> [--axis x|y|z] [--flip]
+ *   node scripts/step-to-glb.mjs <in.step> <out.glb> [--axis x|y|z] [--flip] [--body n]
  *
  * The part's axis (default z) becomes +y, centred on the axis, with y = 0 at
  * the lowest point: the base of a bottle, the bottom of a closure skirt.
  * `--flip` turns the part upside down first (axis pointing the other way).
+ * `--body n` keeps only body n, for files that hold a bottle and its cap.
  * Prints the bounding box and solid volume of each body.
  */
 import fs from 'node:fs';
 import occtFactory from 'occt-import-js';
 
 const args = process.argv.slice(2);
-const [input, output] = args.filter((a) => !a.startsWith('--') && !['x', 'y', 'z'].includes(a));
-const axisName = args[args.indexOf('--axis') + 1] ?? 'z';
-const axis = args.includes('--axis') ? 'xyz'.indexOf(axisName) : 2;
+const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
+const optionValues = [option('--axis'), option('--body')];
+const [input, output] = args.filter((a) => !a.startsWith('--') && !optionValues.includes(a));
+const axis = 'xyz'.indexOf(option('--axis') ?? 'z');
 const flip = args.includes('--flip');
+const only = option('--body') === undefined ? null : Number(option('--body'));
 if (!input || !output) {
   console.error('usage: node scripts/step-to-glb.mjs <in.step> <out.glb> [--axis x|y|z] [--flip]');
   process.exit(1);
@@ -36,7 +39,8 @@ const v = (axis + 2) % 3;
 const s = flip ? -1 : 1;
 const toY = (p) => [p[u], s * p[axis], s * -p[v]];
 
-const bodies = result.meshes.map((m) => {
+const meshes = only === null ? result.meshes : [result.meshes[only]];
+const bodies = meshes.map((m) => {
   const pos = m.attributes.position.array;
   const nrm = m.attributes.normal?.array;
   const n = pos.length / 3;
@@ -69,6 +73,17 @@ function volume({ p, idx }) {
     vol += (p[a] * (p[b + 1] * p[c + 2] - p[b + 2] * p[c + 1]) - p[a + 1] * (p[b] * p[c + 2] - p[b + 2] * p[c]) + p[a + 2] * (p[b] * p[c + 1] - p[b + 1] * p[c])) / 6;
   }
   return Math.abs(vol);
+}
+
+function area({ p, idx }) {
+  let sum = 0;
+  for (let i = 0; i < idx.length; i += 3) {
+    const [a, b, c] = [idx[i] * 3, idx[i + 1] * 3, idx[i + 2] * 3];
+    const u = [p[b] - p[a], p[b + 1] - p[a + 1], p[b + 2] - p[a + 2]];
+    const v = [p[c] - p[a], p[c + 1] - p[a + 1], p[c + 2] - p[a + 2]];
+    sum += Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) / 2;
+  }
+  return sum;
 }
 
 // GLB: one mesh, one primitive per body
@@ -123,6 +138,6 @@ const size = hi.map((h, k) => +(h - lo[k]).toFixed(2));
 console.log(JSON.stringify({
   output,
   size: { width: size[0], height: size[1], depth: size[2] },
-  bodies: bodies.map((b) => ({ triangles: b.idx.length / 3, volumeCm3: +(volume(b) / 1000).toFixed(3), normals: !!b.q })),
+  bodies: bodies.map((b) => ({ triangles: b.idx.length / 3, volumeCm3: +(volume(b) / 1000).toFixed(3), areaCm2: +(area(b) / 100).toFixed(1), normals: !!b.q })),
   kB: Math.round(fs.statSync(output).size / 1024),
 }));
