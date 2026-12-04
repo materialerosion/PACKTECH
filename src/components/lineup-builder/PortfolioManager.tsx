@@ -5,17 +5,15 @@
 
 import { useMemo, useState } from 'react';
 import { useStore, useActiveSeries } from '@/store';
-import { buildMyerstownBottles } from '@/data/presets/myerstownStock';
 import { buildPainCardioBottles } from '@/data/presets/painCardio';
 import { buildWestMercuryBottles } from '@/data/presets/westMercury';
 import { buildAfrinBottle } from '@/data/presets/afrin';
 import { buildAsteproBottles } from '@/data/presets/astepro';
 import { buildAmapharmPetBottles } from '@/data/presets/amapharmPet';
 import { buildPharmaceuticalBottles } from '@/data/presets/pharmaceutical';
+import { DEFAULT_PORTFOLIOS } from '@/data/presets/defaultPortfolios';
 import { closureLabel } from '@/services/portfolioService';
-import { FolderPlus, Plus, Trash2, Package } from 'lucide-react';
-
-const MYERSTOWN_PORTFOLIO_NAME = 'Myerstown Stock HDPE Bottles';
+import { FolderPlus, Plus, Trash2, Package, RotateCcw } from 'lucide-react';
 
 export default function PortfolioManager() {
   const {
@@ -27,13 +25,14 @@ export default function PortfolioManager() {
     updateBottleSeries,
     deleteBottleSeries,
     addBottleToSeries,
+    loadDefaultPortfolios,
   } = useStore();
   const active = useActiveSeries();
   const [newName, setNewName] = useState('');
   const [sourceKey, setSourceKey] = useState('');
 
   const portfolios = Object.values(bottleSeries);
-  const hasMyerstown = portfolios.some((s) => s.name === MYERSTOWN_PORTFOLIO_NAME);
+  const missingDefaults = DEFAULT_PORTFOLIOS.filter((d) => !portfolios.some((s) => s.name === d.name)).length;
 
   const drawingBottles = useMemo(
     () => [
@@ -55,11 +54,6 @@ export default function PortfolioManager() {
       s.bottles.map((b) => ({ key: `${s.id}:${b.id}`, label: `${b.name} (${s.name})`, bottle: b }))
     ),
   ];
-
-  const loadMyerstown = () => {
-    const id = createPortfolio(MYERSTOWN_PORTFOLIO_NAME);
-    buildMyerstownBottles().forEach((b) => addBottleToSeries(id, b));
-  };
 
   return (
     <div className="space-y-5">
@@ -113,11 +107,25 @@ export default function PortfolioManager() {
             Create
           </button>
         </div>
-        {!hasMyerstown && (
-          <button onClick={loadMyerstown} className="btn btn-secondary w-full text-sm">
-            Load {MYERSTOWN_PORTFOLIO_NAME}
+        {missingDefaults > 0 && (
+          <button onClick={() => loadDefaultPortfolios()} className="btn btn-secondary w-full text-sm">
+            Load default portfolios ({missingDefaults} missing)
           </button>
         )}
+        <button
+          onClick={() => {
+            if (
+              window.confirm(
+                'Rebuild the default portfolios from the built-in drawings? Changes you made to them in this browser are lost; your other portfolios are kept.'
+              )
+            )
+              loadDefaultPortfolios(true);
+          }}
+          className="w-full text-xs text-gray-500 hover:text-gray-700 flex items-center justify-center gap-1 py-1"
+        >
+          <RotateCcw className="w-3 h-3" />
+          Reset default portfolios
+        </button>
       </div>
 
       {/* Active portfolio */}

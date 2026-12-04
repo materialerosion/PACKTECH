@@ -12,6 +12,12 @@ import { Toaster } from './components/ui/Toaster';
 
 function App() {
   const { settings } = useStore();
+
+  // First visit in this browser: start with the default portfolios
+  useEffect(() => {
+    const { defaultPortfoliosLoaded, loadDefaultPortfolios } = useStore.getState();
+    if (!defaultPortfoliosLoaded) loadDefaultPortfolios();
+  }, []);
   
   // Apply theme
   useEffect(() => {
