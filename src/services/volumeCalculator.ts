@@ -249,6 +249,7 @@ export class VolumeCalculator {
    * Main calculation dispatcher
    */
   static calculate(bottle: Bottle): number {
+    if (bottle.model) return bottle.model.capacity;
     if (bottle.profile) return profileCapacityMl(bottle.profile);
     return this.calculateFromDimensions(bottle.shape, bottle.dimensions);
   }
@@ -280,6 +281,7 @@ export class VolumeCalculator {
    * Used for label sizing calculations
    */
   static calculateSurfaceArea(bottle: Bottle): number {
+    if (bottle.model) return bottle.model.surfaceArea;
     if (bottle.profile) return profileSurfaceAreaCm2(bottle.profile);
     const dims = bottle.dimensions;
     const bodyRadius = dims.diameter / 2;

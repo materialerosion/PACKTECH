@@ -18,7 +18,7 @@
  */
 
 import { v4 as uuidv4 } from 'uuid';
-import { Bottle, DEFAULT_DIMENSIONS, ProfilePoint } from '@/types';
+import { Bottle, BOTTLE_WHITE, DEFAULT_DIMENSIONS, ProfilePoint } from '@/types';
 import { VolumeCalculator } from '@/services/volumeCalculator';
 import { HDPE_DENSITY, revolvedVolume } from '@/services/drawingProfile';
 
@@ -206,7 +206,7 @@ function buildBottle(s: AsteproSpec): Bottle {
     },
     capStyle: 'screw-cap',
     capColor: '#FFFFFF',
-    bodyColor: '#2563EB',
+    bodyColor: BOTTLE_WHITE,
     material: 'HDPE',
     opacity: 1,
     labelZones: [],

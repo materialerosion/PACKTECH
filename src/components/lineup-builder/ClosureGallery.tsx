@@ -7,7 +7,7 @@
 import { Suspense, useMemo } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
-import { Bottle } from '@/types/bottle';
+import { Bottle, ClosureDrawing } from '@/types/bottle';
 import { ClosureModel } from '@/components/3d/Bottle3D';
 import {
   CapGroup,
@@ -16,17 +16,18 @@ import {
   skusForCapGroup,
 } from '@/services/portfolioService';
 import { SKU_PORTFOLIO_SOURCE } from '@/data/presets/skuPortfolio';
-import { CircleDot } from 'lucide-react';
+import { CircleDot, GitCompare } from 'lucide-react';
 
 interface ClosureGalleryProps {
   bottles: Bottle[];
   /** Highlight caps used by the current hero bottle. */
   heroBottle?: Bottle | null;
   onSelectBottle?: (bottleId: string) => void;
+  /** Open the closures in the Compare tab. */
+  onCompare?: () => void;
 }
 
-function ClosurePreview({ group }: { group: CapGroup }) {
-  const closure = group.closure!;
+export function ClosurePreview({ closure, color }: { closure: ClosureDrawing; color: string }) {
   const r = Math.max(closure.topDiameter, closure.bottomDiameter) / 2;
   const h = closure.height;
   const span = Math.max(r * 2, h);
@@ -44,7 +45,7 @@ function ClosurePreview({ group }: { group: CapGroup }) {
         <directionalLight position={[40, 60, 30]} intensity={1.05} />
         <directionalLight position={[-30, 20, -20]} intensity={0.35} />
         <group position={[0, -h * 0.05, 0]}>
-          <ClosureModel closure={closure} color={group.capColor} />
+          <ClosureModel closure={closure} color={color} />
         </group>
         <OrbitControls
           enablePan={false}
@@ -67,9 +68,10 @@ function GenericCapPlaceholder({ label }: { label: string }) {
   );
 }
 
-export default function ClosureGallery({ bottles, heroBottle, onSelectBottle }: ClosureGalleryProps) {
+export default function ClosureGallery({ bottles, heroBottle, onSelectBottle, onCompare }: ClosureGalleryProps) {
   const caps = useMemo(() => groupCaps(bottles), [bottles]);
-  const drawn = caps.filter((c) => c.closure);
+  const onHero = (group: CapGroup) => (heroBottle ? group.bottles.includes(heroBottle.name) : false);
+  const drawn = caps.filter((c) => c.closure).sort((a, b) => Number(onHero(b)) - Number(onHero(a)));
   const generic = caps.filter((c) => !c.closure);
 
   const heroSkus = useMemo(
@@ -85,6 +87,15 @@ export default function ClosureGallery({ bottles, heroBottle, onSelectBottle }: 
         <div className="flex items-center gap-2">
           <CircleDot className="w-4 h-4 text-blue-600" />
           <h3 className="text-sm font-semibold text-gray-900">Closures in portfolio</h3>
+          {onCompare && drawn.length > 0 && (
+            <button
+              onClick={onCompare}
+              className="ml-auto flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium border border-gray-300 text-gray-700 hover:border-primary-400 hover:text-primary-700"
+            >
+              <GitCompare className="w-3.5 h-3.5" />
+              Compare closures
+            </button>
+          )}
         </div>
         <p className="text-[11px] text-gray-500 mt-0.5">
           Drawing-based caps shown below. SKU links from {SKU_PORTFOLIO_SOURCE}.
@@ -130,7 +141,7 @@ export default function ClosureGallery({ bottles, heroBottle, onSelectBottle }: 
         <div className="space-y-2.5">
           {drawn.map((group) => {
             const skus = skusForCapGroup(group, bottles);
-            const usedByHero = heroBottle ? group.bottles.includes(heroBottle.name) : false;
+            const usedByHero = onHero(group);
             const sample = group.sampleBottle;
 
             return (
@@ -141,13 +152,18 @@ export default function ClosureGallery({ bottles, heroBottle, onSelectBottle }: 
                 className={`
                   w-full text-left rounded-lg border p-2 transition-colors
                   ${usedByHero
-                    ? 'border-primary-400 bg-primary-50/40'
+                    ? 'border-amber-400 bg-amber-50/40 ring-1 ring-amber-300'
                     : 'border-gray-200 bg-white hover:border-primary-300'
                   }
                 `}
               >
+                {usedByHero && (
+                  <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wider text-amber-700">
+                    On hero bottle · {heroBottle!.name}
+                  </div>
+                )}
                 <Suspense fallback={<div className="h-28 bg-gray-50 animate-pulse rounded-md" />}>
-                  <ClosurePreview group={group} />
+                  <ClosurePreview closure={group.closure!} color={group.capColor} />
                 </Suspense>
                 <div className="mt-2 space-y-1">
                   <div className="text-xs font-semibold text-gray-900 leading-snug">{group.label}</div>
@@ -162,7 +178,11 @@ export default function ClosureGallery({ bottles, heroBottle, onSelectBottle }: 
                     {group.bottles.map((name) => (
                       <span
                         key={name}
-                        className="px-1.5 py-0.5 rounded border border-gray-200 bg-gray-50 text-[10px] font-mono text-gray-700"
+                        className={`px-1.5 py-0.5 rounded border text-[10px] font-mono ${
+                          name === heroBottle?.name
+                            ? 'border-amber-400 bg-amber-100 text-amber-900'
+                            : 'border-gray-200 bg-gray-50 text-gray-700'
+                        }`}
                       >
                         {name}
                       </span>

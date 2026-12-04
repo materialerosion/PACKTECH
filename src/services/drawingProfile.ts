@@ -50,6 +50,10 @@ export interface BottleDrawingSpec {
   cone?: { bodyTop: number; undercutDiameter: number; undercutHeight: number };
   /** Thread starts (double lead = 2); `threadPitch` is the lead. */
   threadStarts?: number;
+  /** Square bottles: plan-view corner radius; `bodyDiameter` is across flats. */
+  squareCorner?: number;
+  /** Square bottles: shoulder start height at the corners (defaults to the flats' shoulder start). */
+  squareShoulderCornerStart?: number;
 }
 
 type OvalSpec = DrawingProfile['oval'];
@@ -57,6 +61,39 @@ type OvalSpec = DrawingProfile['oval'];
 /** Distance from the axis to the ellipse (a, b) along angle (cos, sin). */
 function ellipseRadius(a: number, b: number, cos: number, sin: number): number {
   return 1 / Math.hypot(cos / a, sin / b);
+}
+
+/** Distance from the axis to a rounded square of half-width `a` and corner radius `c`. */
+function roundedSquareRadius(a: number, c: number, cos: number, sin: number): number {
+  const u = Math.abs(cos);
+  const v = Math.abs(sin);
+  const corner = Math.min(Math.max(c, 0), a);
+  const k = a - corner;
+  const flat = a / Math.max(u, v);
+  if (flat * Math.min(u, v) <= k) return flat;
+  const proj = k * (u + v);
+  return proj + Math.sqrt(Math.max(proj * proj - 2 * k * k + corner * corner, 0));
+}
+
+/** Body section (no shoulder) of half-width `r`, `inset` in from an outside of half-width `r + inset`. */
+function bodySectionRadius(oval: NonNullable<OvalSpec>, r: number, cos: number, sin: number, inset: number): number {
+  if (oval.cornerRatio !== undefined) {
+    return roundedSquareRadius(r, oval.cornerRatio * (r + inset) - inset, cos, sin);
+  }
+  const depth = Math.min(r, Math.max(oval.depthRatio * r, oval.neckRadius - inset));
+  return ellipseRadius(r, depth, cos, sin);
+}
+
+/** Outside of the body where the shoulder loft starts. */
+function loftBodyRadius(oval: NonNullable<OvalSpec>, bodyRadius: number, cos: number, sin: number): number {
+  if (oval.cornerRatio !== undefined) return roundedSquareRadius(bodyRadius, oval.cornerRatio * bodyRadius, cos, sin);
+  return ellipseRadius(bodyRadius, oval.depthRatio * bodyRadius, cos, sin);
+}
+
+/** 1 on the oval's label faces or the square's flats, 0 on the narrow ends or corners. */
+function faceWeight(oval: NonNullable<OvalSpec>, cos: number, sin: number): number {
+  if (oval.cornerRatio !== undefined) return 1 - (2 * sin * cos) ** 2;
+  return sin * sin;
 }
 
 /**
@@ -78,12 +115,11 @@ export function ovalRadius(oval: OvalSpec, r: number, y: number, theta: number, 
   // The finish and the bore stay round
   // Tolerances cover float32 vertex positions in the lathe geometry
   if (y > (sh?.topY ?? Infinity) + 1e-3 || r <= neckR - inset + 1e-3) return r;
-  const depth = Math.min(r, Math.max(oval.depthRatio * r, neckR - inset));
-  if (!sh) return ellipseRadius(r, depth, cos, sin);
-  const face = sin * sin;
+  if (!sh) return bodySectionRadius(oval, r, cos, sin, inset);
+  const face = faceWeight(oval, cos, sin);
   const start = sh.endY + (sh.faceY - sh.endY) * face;
-  if (y <= start) return ellipseRadius(r, depth, cos, sin);
-  const body = ellipseRadius(sh.bodyRadius, oval.depthRatio * sh.bodyRadius, cos, sin);
+  if (y <= start) return bodySectionRadius(oval, r, cos, sin, inset);
+  const body = loftBodyRadius(oval, sh.bodyRadius, cos, sin);
   const t = Math.min(1, (y - start) / Math.max(sh.topY - start, 1e-6));
   const p = sh.power ?? 1 + face;
   return neckR + (body - neckR) * (1 - t ** p) ** (1 / p) - inset;
@@ -115,10 +151,11 @@ export function ovalShoulderEdges(profile: DrawingProfile): [number, number, num
   const loop: [number, number, number][] = [];
   for (let i = 0; i <= 96; i++) {
     const theta = (i / 96) * Math.PI * 2;
+    const cos = Math.cos(theta);
     const sin = Math.sin(theta);
-    const y = sh.endY + (sh.faceY - sh.endY) * sin * sin;
-    const d = ellipseRadius(sh.bodyRadius, oval.depthRatio * sh.bodyRadius, Math.cos(theta), sin);
-    loop.push([d * Math.cos(theta), y, d * sin]);
+    const y = sh.endY + (sh.faceY - sh.endY) * faceWeight(oval, cos, sin);
+    const d = loftBodyRadius(oval, sh.bodyRadius, cos, sin);
+    loop.push([d * cos, y, d * sin]);
   }
   return [loop];
 }
@@ -150,6 +187,21 @@ function sectionPerimeterFactor(oval: OvalSpec, y: number, r: number): number {
 }
 
 function buildOval(spec: BottleDrawingSpec, h: ReturnType<typeof heights>): OvalSpec {
+  if (spec.squareCorner) {
+    const half = spec.bodyDiameter / 2;
+    return {
+      depthRatio: 1,
+      cornerRatio: spec.squareCorner / half,
+      neckRadius: spec.neckDiameter / 2,
+      shoulder: {
+        bodyRadius: half,
+        endY: Math.min(spec.squareShoulderCornerStart ?? h.shoulderStart, h.shoulderStart),
+        faceY: h.shoulderStart,
+        topY: h.neckBottom,
+        power: 2,
+      },
+    };
+  }
   if (!spec.ovalDepth) return undefined;
   const depthRatio = spec.ovalDepth / spec.bodyDiameter;
   const neckRadius = spec.neckDiameter / 2;

@@ -46,7 +46,8 @@ export default function SeriesSelector() {
               label="View"
               value={view}
               options={[
-                ['dimensions', 'Dimensions'],
+                ['dimensions', 'Bottles'],
+                ['closures', 'Closures'],
                 ['coverage', 'Fill coverage'],
               ]}
               onChange={setView}
