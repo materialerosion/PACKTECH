@@ -30,6 +30,7 @@ import {
 } from '@/types';
 import { VolumeCalculator } from '@/services/volumeCalculator';
 import { buildPharmaceuticalBottles } from '@/data/presets/pharmaceutical';
+import { DEFAULT_PORTFOLIOS } from '@/data/presets/defaultPortfolios';
 import { BottleGenerationService } from '@/services/bottleGenerationService';
 import { ComparisonService } from '@/services/comparisonService';
 import { HeadspaceResult } from '@/services/headspaceService';
@@ -102,6 +103,8 @@ interface AppState {
   // Bottle Series
   bottleSeries: Record<string, BottleSeries>;
   activeSeriesId: string | null;
+  /** Set once this browser has been given the default portfolios. */
+  defaultPortfoliosLoaded: boolean;
   
   // Series Comparisons (new)
   seriesComparisons: Record<string, SeriesComparison>;
@@ -164,6 +167,8 @@ interface AppActions {
   createPortfolio: (name: string) => string;
   addBottleToSeries: (seriesId: string, bottle: Bottle) => string | null;
   removeBottleFromSeries: (seriesId: string, bottleId: string) => void;
+  /** Add missing default portfolios; with `replace`, rebuild existing ones from the presets. */
+  loadDefaultPortfolios: (replace?: boolean) => void;
   
   // Series Comparison actions
   createSeriesComparison: (series1Id: string, series2Id: string) => string | null;
@@ -215,6 +220,7 @@ const initialState: AppState = {
   activeLineupId: null,
   bottleSeries: {},
   activeSeriesId: null,
+  defaultPortfoliosLoaded: false,
   seriesComparisons: {},
   activeSeriesComparisonId: null,
   fillSimulation: {
@@ -693,6 +699,39 @@ export const useStore = create<Store>()(
           if (state.ui.heroBottleId === bottleId) state.ui.heroBottleId = null;
         });
       },
+
+      loadDefaultPortfolios: (replace = false) => {
+        const now = new Date();
+        set((state) => {
+          for (const preset of DEFAULT_PORTFOLIOS) {
+            const existing = Object.values(state.bottleSeries).find((s) => s.name === preset.name);
+            if (existing && !replace) continue;
+            const bottles = preset
+              .build()
+              .map((b) => ({ ...JSON.parse(JSON.stringify(b)), id: uuidv4(), createdAt: now, updatedAt: now }))
+              .sort((a, b) => a.volume - b.volume);
+            if (existing) {
+              existing.bottles = bottles;
+              existing.description = preset.description;
+              existing.updatedAt = now;
+            } else {
+              const id = uuidv4();
+              state.bottleSeries[id] = {
+                id,
+                name: preset.name,
+                description: preset.description,
+                config: { ...DEFAULT_GENERATION_CONFIG, bottleCount: 0 },
+                bottles,
+                createdAt: now,
+                updatedAt: now,
+                category: 'portfolio',
+              };
+            }
+          }
+          state.defaultPortfoliosLoaded = true;
+          state.ui.heroBottleId = null;
+        });
+      },
       
       // Series Comparison actions
       createSeriesComparison: (series1Id, series2Id) => {
@@ -885,6 +924,7 @@ export const useStore = create<Store>()(
         bottles: state.bottles,
         lineups: state.lineups,
         bottleSeries: state.bottleSeries,
+        defaultPortfoliosLoaded: state.defaultPortfoliosLoaded,
         seriesComparisons: state.seriesComparisons,
         assessments: state.assessments,
         settings: state.settings,
