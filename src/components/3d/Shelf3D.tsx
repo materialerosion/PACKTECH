@@ -36,7 +36,7 @@ export default function Shelf3D({ width, depth, height }: Shelf3DProps) {
       <mesh position={[0, height + 100, -depth / 2 - 5]} receiveShadow>
         <boxGeometry args={[width + 20, 200, 10]} />
         <meshStandardMaterial 
-          color="#e5e7eb"
+          color="#1e293b"
           roughness={0.9}
           metalness={0}
         />

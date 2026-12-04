@@ -409,7 +409,7 @@ export function buildStockBottles(
 ): Bottle[] {
   return specs.map((spec) => {
     const ovalDepth = spec.drawing?.ovalDepth;
-    const shape = ovalDepth ? 'oval' : template?.shape ?? 'boston-round';
+    const shape = ovalDepth ? 'oval' : spec.drawing?.squareCorner ? 'packer' : template?.shape ?? 'boston-round';
     const baseDims = { ...DEFAULT_DIMENSIONS[shape], ...template?.dimensions };
     const now = new Date();
     const bottle: Bottle = {

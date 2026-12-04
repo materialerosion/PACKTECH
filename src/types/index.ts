@@ -15,7 +15,7 @@ export type Theme = 'light' | 'dark';
 export type Units = 'metric' | 'imperial';
 
 // Tab types
-export type AppTab = 'generator' | 'lineup' | 'comparison' | 'presets' | 'export' | 'fill';
+export type AppTab = 'generator' | 'lineup' | 'comparison' | 'export' | 'fill';
 
 // UI State types
 export interface UIState {

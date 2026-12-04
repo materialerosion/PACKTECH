@@ -6,7 +6,7 @@
 import { create } from 'zustand';
 
 export type CompareUnits = 'mm' | 'in';
-export type CompareView = 'dimensions' | 'coverage';
+export type CompareView = 'dimensions' | 'closures' | 'coverage';
 export type CompareSide = 'A' | 'B';
 
 interface SidePick {
@@ -45,7 +45,7 @@ export const useCompareSelection = create<CompareSelection>()((set) => ({
   fillProductId: null,
   fillCount: 100,
   importantRows: null,
-  setPortfolio: (side, portfolioId) => set({ [side]: { portfolioId, bottleIds: null } }),
+  setPortfolio: (side, portfolioId) => set({ [side]: { portfolioId, bottleIds: [] } }),
   setBottles: (side, bottleIds) => set((s) => ({ [side]: { ...s[side], bottleIds } })),
   swap: () => set((s) => ({ A: s.B, B: s.A })),
   setUnits: (units) => set({ units }),

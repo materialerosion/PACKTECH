@@ -15,6 +15,7 @@ import Bottle3D from './Bottle3D';
 import Shelf3D from './Shelf3D';
 
 const SHELF_TOP = 20;
+const BACKDROP = '#334155';
 
 /** Height of the bottle including its closure, from its base. */
 function bottleTopY(bottle: Bottle): number {
@@ -119,7 +120,8 @@ export default function Scene3D() {
         />
         <directionalLight position={[-100, 100, -100]} intensity={0.3} />
         
-        {/* Environment */}
+        {/* Environment: dark slate so white bottles stand out */}
+        <color attach="background" args={[BACKDROP]} />
         <Environment preset="studio" />
         
         {/* Grid */}
@@ -129,10 +131,10 @@ export default function Scene3D() {
             args={[1000, 1000]}
             cellSize={10}
             cellThickness={0.5}
-            cellColor="#cbd5e1"
+            cellColor="#475569"
             sectionSize={50}
             sectionThickness={1}
-            sectionColor="#94a3b8"
+            sectionColor="#64748b"
             fadeDistance={500}
             fadeStrength={1}
             followCamera={false}
@@ -196,6 +198,7 @@ export default function Scene3D() {
               isSelected={hero ? bottle.id === hero.id : bottle.id === activeBottleId}
               showMeasurements={ui.showMeasurements && !dimmed}
               dimmed={dimmed}
+              hero={hero !== null && bottle.id === hero.id}
               onSelect={isSeriesView ? () => setHeroBottle(bottle.id) : undefined}
             />
           );

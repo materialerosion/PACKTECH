@@ -10,6 +10,7 @@ import {
   BottleShape,
   BottleDimensions,
   DEFAULT_DIMENSIONS,
+  BOTTLE_WHITE,
 } from '@/types/bottle';
 import { GenerationConfig } from '@/types/bottleSeries';
 import { VolumeCalculator } from './volumeCalculator';
@@ -230,9 +231,6 @@ export class BottleGenerationService {
       fullDims.height = fullDims.bodyHeight + fullDims.neckHeight;
     }
 
-    // Default body color: light blue for boston-round, white for others
-    const defaultBodyColor = shape === 'boston-round' ? '#9696FF' : '#FFFFFF';
-
     const template: Bottle = {
       id: 'template',
       name: shape,
@@ -240,7 +238,7 @@ export class BottleGenerationService {
       dimensions: fullDims,
       capStyle: 'screw-cap',
       capColor: '#FFFFFF',
-      bodyColor: defaultBodyColor,
+      bodyColor: BOTTLE_WHITE,
       material: 'HDPE',
       opacity: 1,
       labelZones: [],
