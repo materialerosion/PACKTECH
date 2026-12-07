@@ -903,9 +903,24 @@ export const useStore = create<Store>()(
     {
       name: 'pack2-storage',
       storage: createJSONStorage(() => localStorage),
-      version: 1,
+      version: 2,
       migrate: (persisted, version) => {
         const state = persisted as Partial<AppState>;
+        if (version < 2) {
+          // Add preset bottles introduced since the portfolio was saved, keeping the user's own edits
+          const pharma = Object.values(state.bottleSeries ?? {}).find((s) => s.name === 'Pharmaceutical Bottles');
+          if (pharma) {
+            const now = new Date();
+            const have = new Set(pharma.bottles.map((b) => b.name));
+            const added = buildPharmaceuticalBottles()
+              .filter((b) => !have.has(b.name))
+              .map((b) => ({ ...JSON.parse(JSON.stringify(b)), id: uuidv4(), createdAt: now, updatedAt: now }));
+            if (added.length) {
+              pharma.bottles = [...pharma.bottles, ...added].sort((a, b) => a.volume - b.volume);
+              pharma.updatedAt = now;
+            }
+          }
+        }
         if (version < 1) {
           // Every bottle shown white; CAD bottles pick up fields added since they were saved
           const presetModels = new Map(
