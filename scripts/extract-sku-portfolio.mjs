@@ -59,10 +59,19 @@ function isDo(v) {
   return !!v && /^D0/i.test(v);
 }
 
+/** Resin from free text such as "Bottle - PET" in the Packaging Bottle column. */
+function material(...texts) {
+  const t = texts.filter(Boolean).join(' ');
+  if (/\bPET\b/i.test(t)) return 'PET';
+  if (/\bHDPE\b/i.test(t)) return 'HDPE';
+  return null;
+}
+
 const rows = [];
 
-function push(row) {
-  if (!row.bottleDo && !row.closureDo) return;
+/** Keep rows with a DO number, or with a size when the sheet says the pack is a bottle. */
+function push(row, isBottle = false) {
+  if (!row.bottleDo && !row.closureDo && !(isBottle && row.bottleSizeMl != null)) return;
   rows.push(row);
 }
 
@@ -78,6 +87,7 @@ for (const r of XLSX.utils.sheet_to_json(wb.Sheets['Pain | Cardio - Data'], { de
     closureDo: str(r['Closure DO']),
     bottleSizeMl: num(r['Bottle Size']),
     closureSizeMm: num(r['Closure Size']),
+    bottleMaterial: null,
     annualUnits: num(r['Annual Unit Volume']),
     sourceSheet: 'Pain | Cardio - Data',
   });
@@ -95,12 +105,14 @@ for (const r of XLSX.utils.sheet_to_json(wb.Sheets['Allergy - Data'], { defval: 
     closureDo: str(r['Closure DO']),
     bottleSizeMl: num(r['Size']),
     closureSizeMm: null,
+    bottleMaterial: null,
     annualUnits: num(r['Case Volume']),
     sourceSheet: 'Allergy - Data',
   });
 }
 
 for (const r of XLSX.utils.sheet_to_json(wb.Sheets['Nutritionals - Data'], { defval: '' })) {
+  if (/blister/i.test(str(r['Primary Packaging']) ?? '')) continue;
   const bottleDo = str(r['Bottle DO']) || str(r['Packaging Bottle']);
   const closureDo = str(r['Closure DO']) || str(r['Packaging Closure']);
   push({
@@ -114,9 +126,10 @@ for (const r of XLSX.utils.sheet_to_json(wb.Sheets['Nutritionals - Data'], { def
     closureDo: isDo(closureDo) ? closureDo : null,
     bottleSizeMl: num(r['Sizing']),
     closureSizeMm: null,
+    bottleMaterial: material(str(r['Packaging Bottle']), str(r['Primary Packaging'])),
     annualUnits: num(r['Annual Unit Volume']),
     sourceSheet: 'Nutritionals - Data',
-  });
+  }, /bottle/i.test(`${r['Packaging Bottle']} ${r['Primary Packaging']}`));
 }
 
 for (const r of XLSX.utils.sheet_to_json(wb.Sheets['CC|SF - Data'], { defval: '' })) {
@@ -133,9 +146,10 @@ for (const r of XLSX.utils.sheet_to_json(wb.Sheets['CC|SF - Data'], { defval: ''
     closureDo: isDo(closureDo) ? closureDo : null,
     bottleSizeMl: num(r['Sizing']),
     closureSizeMm: null,
+    bottleMaterial: material(str(r['Packaging Bottle'])),
     annualUnits: num(r['Unit Volume']),
     sourceSheet: 'CC|SF - Data',
-  });
+  }, /bottle/i.test(String(r['Packaging Bottle'])));
 }
 
 const raw = XLSX.utils.sheet_to_json(wb.Sheets['SKU Traceability'], { header: 1, defval: '' });
@@ -154,6 +168,7 @@ for (const r of raw.slice(3)) {
     closureDo: str(o['Closure ID']),
     bottleSizeMl: num(o.Sizing),
     closureSizeMm: null,
+    bottleMaterial: null,
     annualUnits: num(o['Annual units*']),
     sourceSheet: 'SKU Traceability',
   });
@@ -196,6 +211,8 @@ export interface SkuPortfolioRow {
   /** Bottle cavity / drawing size in mL when listed (e.g. Aleve 86.5). */
   bottleSizeMl: number | null;
   closureSizeMm: number | null;
+  /** Bottle resin when the sheet names it (Packaging Bottle "Bottle - PET"). */
+  bottleMaterial: 'HDPE' | 'PET' | null;
   annualUnits: number | null;
   sourceSheet: string;
 }

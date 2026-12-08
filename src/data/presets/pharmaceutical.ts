@@ -105,31 +105,6 @@ const DRAWING_45_SQUARE: BottleDrawingSpec = {
   pushUp: { depth: 1.5, diameter: 24 },
 };
 
-export const PHARMACEUTICAL_BOTTLES: StockBottleSpec[] = [
-  {
-    name: '45 cc Square Bottle',
-    capacity: 45,
-    plasticWeight: 8,
-    diameter: 35.71,
-    height: 54.38,
-    neckFinish: '28-400',
-    drawing: DRAWING_45_SQUARE,
-    closure: CLOSURE_ULTRA_LOC_28,
-    capStyle: 'child-resistant',
-  },
-  {
-    name: '90 cc Square Packer',
-    capacity: 90,
-    plasticWeight: 11,
-    diameter: 1.703 * INCH,
-    height: 2.6 * INCH,
-    neckFinish: 'L38-SP400',
-    drawing: DRAWING_90_SQUARE,
-    closure: CLOSURE_ULTRA_LOC_38,
-    capStyle: 'child-resistant',
-  },
-];
-
 /**
  * 28 mm push-and-turn outer shells from STEP (07/01/2026), each with the
  * push-and-turn graphic on the top: T1 flat top with four raised grip arcs and
@@ -163,6 +138,39 @@ const CLOSURE_T2_28: ClosureDrawing = {
   source: 'T2 28 cap with graphic, STEP 07/01/2026 (dished top)',
   model: { source: 'T2_28_Cap_withGraphic_07012026.STEP', url: '/models/t2-28-cap.glb' },
 };
+
+const SQUARE_45: StockBottleSpec = {
+  name: '45 cc Square Bottle',
+  capacity: 45,
+  plasticWeight: 8,
+  diameter: 35.71,
+  height: 54.38,
+  neckFinish: '28-400',
+  drawing: DRAWING_45_SQUARE,
+  closure: CLOSURE_ULTRA_LOC_28,
+  capStyle: 'child-resistant',
+};
+
+export const PHARMACEUTICAL_BOTTLES: StockBottleSpec[] = [
+  SQUARE_45,
+  // Transformer 28 mm caps on the 28-400 finish (T 27.38 vs the Transformer
+  // bottle's 27.5): the 31.7 skirt ID clears the 28.83 bead, and the 12.8 skirt
+  // stops above the 14.6 lip-to-shoulder drop. The 36.4 OD overhangs the 35.71
+  // flats by ~0.35 per side but sits inside the 46.10 corners.
+  { ...SQUARE_45, name: '45 cc Square Bottle + Transformer T1 cap', closure: CLOSURE_T1_28 },
+  { ...SQUARE_45, name: '45 cc Square Bottle + Transformer T2 cap', closure: CLOSURE_T2_28 },
+  {
+    name: '90 cc Square Packer',
+    capacity: 90,
+    plasticWeight: 11,
+    diameter: 1.703 * INCH,
+    height: 2.6 * INCH,
+    neckFinish: 'L38-SP400',
+    drawing: DRAWING_90_SQUARE,
+    closure: CLOSURE_ULTRA_LOC_38,
+    capStyle: 'child-resistant',
+  },
+];
 
 /**
  * Transformer 38cc bottle from STEP (Rhino 7.16), 2 mm wall. Rounded
