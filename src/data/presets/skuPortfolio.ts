@@ -17,6 +17,8 @@ export interface SkuPortfolioRow {
   /** Bottle cavity / drawing size in mL when listed (e.g. Aleve 86.5). */
   bottleSizeMl: number | null;
   closureSizeMm: number | null;
+  /** Bottle resin when the sheet names it (Packaging Bottle "Bottle - PET"). */
+  bottleMaterial: 'HDPE' | 'PET' | null;
   annualUnits: number | null;
   sourceSheet: string;
 }
@@ -36,6 +38,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0018968",
     "bottleSizeMl": 86.5,
     "closureSizeMm": 33,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -50,6 +53,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0018906",
     "bottleSizeMl": 232.5,
     "closureSizeMm": 45,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -64,6 +68,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0018968",
     "bottleSizeMl": 86.5,
     "closureSizeMm": 33,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -78,6 +83,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0018940",
     "bottleSizeMl": 118,
     "closureSizeMm": 33,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -92,6 +98,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0018940",
     "bottleSizeMl": 118,
     "closureSizeMm": 33,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -106,6 +113,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0018940",
     "bottleSizeMl": 118,
     "closureSizeMm": 33,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -120,6 +128,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0018968",
     "bottleSizeMl": 86.5,
     "closureSizeMm": 33,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -134,6 +143,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0019002",
     "bottleSizeMl": 273.5,
     "closureSizeMm": 45,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -148,6 +158,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0019002",
     "bottleSizeMl": 232.5,
     "closureSizeMm": 45,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -162,6 +173,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": null,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -176,6 +188,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0018906",
     "bottleSizeMl": 232.5,
     "closureSizeMm": 45,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -190,6 +203,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007085",
     "bottleSizeMl": 232.5,
     "closureSizeMm": 45,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -204,6 +218,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011685",
     "bottleSizeMl": 38,
     "closureSizeMm": 24,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -218,6 +233,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007085",
     "bottleSizeMl": 232.5,
     "closureSizeMm": 45,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -232,6 +248,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011685",
     "bottleSizeMl": 38,
     "closureSizeMm": 24,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -246,6 +263,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011685",
     "bottleSizeMl": 58,
     "closureSizeMm": 24,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -260,6 +278,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011685",
     "bottleSizeMl": 111,
     "closureSizeMm": 24,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -274,6 +293,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011685",
     "bottleSizeMl": 38,
     "closureSizeMm": 24,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -288,6 +308,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011685",
     "bottleSizeMl": 38,
     "closureSizeMm": 24,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -302,6 +323,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0018906",
     "bottleSizeMl": 232,
     "closureSizeMm": 45,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -316,6 +338,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0018906",
     "bottleSizeMl": 232,
     "closureSizeMm": 45,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -330,6 +353,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0018906",
     "bottleSizeMl": 232,
     "closureSizeMm": 45,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -344,6 +368,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0018906",
     "bottleSizeMl": 232,
     "closureSizeMm": 45,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -358,6 +383,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011685",
     "bottleSizeMl": 38,
     "closureSizeMm": 24,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -372,6 +398,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011685",
     "bottleSizeMl": 87,
     "closureSizeMm": 24,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -386,6 +413,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011685",
     "bottleSizeMl": 58,
     "closureSizeMm": 24,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -400,6 +428,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0018968",
     "bottleSizeMl": 86.5,
     "closureSizeMm": 33,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -414,6 +443,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011685",
     "bottleSizeMl": 38,
     "closureSizeMm": 24,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -428,6 +458,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011685",
     "bottleSizeMl": 58,
     "closureSizeMm": 24,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -442,6 +473,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007085",
     "bottleSizeMl": 273.55,
     "closureSizeMm": 45,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -456,6 +488,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007085",
     "bottleSizeMl": 273.55,
     "closureSizeMm": 45,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -470,6 +503,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0018906",
     "bottleSizeMl": 548.8,
     "closureSizeMm": 45,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -484,6 +518,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0018906",
     "bottleSizeMl": 548.8,
     "closureSizeMm": 45,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -498,6 +533,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007123",
     "bottleSizeMl": 70.5,
     "closureSizeMm": 33,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -512,6 +548,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007128",
     "bottleSizeMl": 140.5,
     "closureSizeMm": 38,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -526,6 +563,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007085",
     "bottleSizeMl": 273.5,
     "closureSizeMm": 45,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -540,6 +578,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007085",
     "bottleSizeMl": 273.5,
     "closureSizeMm": 45,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -554,6 +593,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0018910",
     "bottleSizeMl": 118,
     "closureSizeMm": 33,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -568,6 +608,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011685",
     "bottleSizeMl": 38,
     "closureSizeMm": 24,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -582,6 +623,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011685",
     "bottleSizeMl": 38,
     "closureSizeMm": 24,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -596,6 +638,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0018911",
     "bottleSizeMl": 118,
     "closureSizeMm": 33,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -610,6 +653,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011685",
     "bottleSizeMl": 38,
     "closureSizeMm": 24,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -624,6 +668,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007085",
     "bottleSizeMl": 232.5,
     "closureSizeMm": 45,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -638,6 +683,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011685",
     "bottleSizeMl": 38,
     "closureSizeMm": 24,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -652,6 +698,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011685",
     "bottleSizeMl": 58,
     "closureSizeMm": 24,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -666,6 +713,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011685",
     "bottleSizeMl": 38,
     "closureSizeMm": 24,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "Pain | Cardio - Data"
   },
@@ -680,6 +728,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0016009",
     "bottleSizeMl": 15,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 1728.5356960000001,
     "sourceSheet": "Allergy - Data"
   },
@@ -694,6 +743,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0016009",
     "bottleSizeMl": 30,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 672.498944,
     "sourceSheet": "Allergy - Data"
   },
@@ -708,6 +758,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0016009",
     "bottleSizeMl": 15,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 328.586099,
     "sourceSheet": "Allergy - Data"
   },
@@ -722,6 +773,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0016009",
     "bottleSizeMl": 15,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 343.618347,
     "sourceSheet": "Allergy - Data"
   },
@@ -736,6 +788,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0016009",
     "bottleSizeMl": 30,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 14.878823,
     "sourceSheet": "Allergy - Data"
   },
@@ -750,6 +803,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0016009",
     "bottleSizeMl": 30,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 178.16682,
     "sourceSheet": "Allergy - Data"
   },
@@ -764,6 +818,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0016009",
     "bottleSizeMl": 30,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 251.469332,
     "sourceSheet": "Allergy - Data"
   },
@@ -778,6 +833,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011745",
     "bottleSizeMl": 625,
     "closureSizeMm": null,
+    "bottleMaterial": "PET",
     "annualUnits": 1902223.632,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -792,6 +848,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 250,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 3009364.752,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -806,7 +863,23 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 400,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 13004939.424,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "CITRACAL",
+    "subBrand": "MAXIMUM PLUS",
+    "description": "CITRACAL Maximum Plus 280ct. Club Tray 24ct.",
+    "netContents": "24 ct.",
+    "status": "Active",
+    "gtin": "16500557647",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 625,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
+    "annualUnits": 0,
     "sourceSheet": "Nutritionals - Data"
   },
   {
@@ -820,7 +893,38 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 250,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 21650157.408,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "CITRACAL",
+    "subBrand": "PETITES",
+    "description": "CITRACAL Petites 375ct. 24cs.",
+    "netContents": "375 ct.",
+    "status": "Active",
+    "gtin": "16500583547",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 625,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
+    "annualUnits": 0,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "CITRACAL",
+    "subBrand": "SLOW RELEASE",
+    "description": "CITRACAL Slow Release 185ct. 24cs.",
+    "netContents": "185 ct.",
+    "status": "Active",
+    "gtin": "16500582953",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 400,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
+    "annualUnits": 0,
     "sourceSheet": "Nutritionals - Data"
   },
   {
@@ -834,6 +938,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 200,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 23709618.024,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -848,6 +953,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007085",
     "bottleSizeMl": 300,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 10568322.336000001,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -862,6 +968,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007085",
     "bottleSizeMl": 500,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 6974059.295999999,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -876,6 +983,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007078",
     "bottleSizeMl": 14233,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 9173742.888,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -890,6 +998,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007085",
     "bottleSizeMl": 237.745,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 2280635.352,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -904,6 +1013,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 237.745,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 19172767.512,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -918,6 +1028,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011745",
     "bottleSizeMl": 625,
     "closureSizeMm": null,
+    "bottleMaterial": "PET",
     "annualUnits": 22707813.84,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -932,6 +1043,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011745",
     "bottleSizeMl": 625,
     "closureSizeMm": null,
+    "bottleMaterial": "PET",
     "annualUnits": 5715801.648,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -946,6 +1058,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0014017",
     "bottleSizeMl": 750,
     "closureSizeMm": null,
+    "bottleMaterial": "PET",
     "annualUnits": 0,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -960,6 +1073,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011745",
     "bottleSizeMl": 250,
     "closureSizeMm": null,
+    "bottleMaterial": "PET",
     "annualUnits": 5449118.184,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -974,6 +1088,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011745",
     "bottleSizeMl": 250,
     "closureSizeMm": null,
+    "bottleMaterial": "PET",
     "annualUnits": 28080188.424,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -988,6 +1103,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011745",
     "bottleSizeMl": 250,
     "closureSizeMm": null,
+    "bottleMaterial": "PET",
     "annualUnits": 3360664.272,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -1002,6 +1118,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007078",
     "bottleSizeMl": 14238,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 177422.544,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -1016,6 +1133,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007085",
     "bottleSizeMl": 237.745,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 3198210.072,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -1030,6 +1148,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007085",
     "bottleSizeMl": 237.745,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 18555718.895999998,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -1044,6 +1163,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011745",
     "bottleSizeMl": 625,
     "closureSizeMm": null,
+    "bottleMaterial": "PET",
     "annualUnits": 2423194.224,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -1058,6 +1178,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007156",
     "bottleSizeMl": 500,
     "closureSizeMm": null,
+    "bottleMaterial": "PET",
     "annualUnits": 11974585.967999998,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -1072,6 +1193,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011745",
     "bottleSizeMl": 250,
     "closureSizeMm": null,
+    "bottleMaterial": "PET",
     "annualUnits": 4959157.944,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -1086,6 +1208,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007156",
     "bottleSizeMl": 250,
     "closureSizeMm": null,
+    "bottleMaterial": "PET",
     "annualUnits": 17681425.176,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -1100,6 +1223,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007085",
     "bottleSizeMl": 237.745,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 9309594.48,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -1114,6 +1238,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0011745",
     "bottleSizeMl": 237.745,
     "closureSizeMm": null,
+    "bottleMaterial": "PET",
     "annualUnits": 1900718.3760000002,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -1128,7 +1253,38 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0007085",
     "bottleSizeMl": 335.445,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 0,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "SUPPLEMENTS",
+    "description": "ONE A DAY ACTIVE FOCUS Capsules 30ct. 24cs.",
+    "netContents": "30 ct.",
+    "status": "Active",
+    "gtin": "16500599968",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 150,
+    "closureSizeMm": null,
+    "bottleMaterial": "PET",
+    "annualUnits": 0,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "KIDS",
+    "description": "ONE A DAY Kids Complete Gummies Trolls 180ct. 24cs.",
+    "netContents": "180 ct.",
+    "status": "Active",
+    "gtin": "16500568629",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 625,
+    "closureSizeMm": null,
+    "bottleMaterial": "PET",
+    "annualUnits": 10658167.224000001,
     "sourceSheet": "Nutritionals - Data"
   },
   {
@@ -1142,7 +1298,68 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 500,
     "closureSizeMm": null,
+    "bottleMaterial": "PET",
     "annualUnits": 7011215.880000001,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "MENS 50+",
+    "description": "ONE A DAY Men's 50+ Advantage Tablets 300ct. Club Tray 20ct. SAMS",
+    "netContents": "300 ct.",
+    "status": "Active",
+    "gtin": "16500579786",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 648,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
+    "annualUnits": 0,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "MENS 50+",
+    "description": "ONE A DAY Men's 50+ Advantage Tablets 300ct. Club Tray 24ct. BJS/COSTCO",
+    "netContents": "300 ct.",
+    "status": "Active",
+    "gtin": "16500579786",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 648,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
+    "annualUnits": 0,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "MENS 50+",
+    "description": "ONE A DAY Men's 50+ Complete Tablets 100ct. 24cs",
+    "netContents": "100 ct.",
+    "status": "Active",
+    "gtin": "16500565338",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 335.4,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
+    "annualUnits": 20523142.703999996,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "MENS 50+",
+    "description": "ONE A DAY Men's 50+ Complete Tablets 200ct. 24cs",
+    "netContents": "200 ct.",
+    "status": "Active",
+    "gtin": "16500596424",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 548.81,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
+    "annualUnits": 12057976.512,
     "sourceSheet": "Nutritionals - Data"
   },
   {
@@ -1156,7 +1373,38 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 142,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 6497831.52,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "MENS 50+",
+    "description": "ONE A DAY Men's 50+ Complete Tablets 65ct. 24cs",
+    "netContents": "65 ct.",
+    "status": "Active",
+    "gtin": "16500587026",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 237.7,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
+    "annualUnits": 19655685.24,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "MENS",
+    "description": "ONE A DAY Men's Complete Tablets 100ct. 24cs.",
+    "netContents": "100 ct.",
+    "status": "Active",
+    "gtin": "16500586944",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 237.7,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
+    "annualUnits": 2545632,
     "sourceSheet": "Nutritionals - Data"
   },
   {
@@ -1170,7 +1418,53 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 335.4,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 4345256.016,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "MENS",
+    "description": "ONE A DAY Men's Complete Tablets 300ct. Club Tray 20ct. BJS/COSTCO",
+    "netContents": "300 ct.",
+    "status": "Active",
+    "gtin": "16500558415",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 648,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
+    "annualUnits": 0,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "MENS",
+    "description": "ONE A DAY Men's Pre-Conception Health Tablets 30ct. 24cs.",
+    "netContents": "30 ct.",
+    "status": "Active",
+    "gtin": "16500592525",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 142,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
+    "annualUnits": 2287444.896,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "MENS",
+    "description": "ONE A DAY Men's Pro Edge Tablets 50ct. 24cs.",
+    "netContents": "50 ct.",
+    "status": "Active",
+    "gtin": "16500541189",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 142,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
+    "annualUnits": 13140504.408,
     "sourceSheet": "Nutritionals - Data"
   },
   {
@@ -1184,7 +1478,23 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 140.5,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 645080.16,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "PRENATAL",
+    "description": "ONE A DAY Prenatal 1 Softgels 30ct. 24cs.",
+    "netContents": "30 ct.",
+    "status": "Active",
+    "gtin": "16500558170",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 142,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
+    "annualUnits": 24960647.183999997,
     "sourceSheet": "Nutritionals - Data"
   },
   {
@@ -1198,7 +1508,23 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 237.7,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 14803307.496000001,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "PRENATAL",
+    "description": "ONE A DAY Prenatal Advanced 30ct. Multivitamin & 30ct. Chloline Tablet 24cs.",
+    "netContents": "30+30 ct.",
+    "status": "Active",
+    "gtin": "16500586579",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 142,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
+    "annualUnits": 7872694.4399999995,
     "sourceSheet": "Nutritionals - Data"
   },
   {
@@ -1212,6 +1538,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 335.4,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 0,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -1226,7 +1553,38 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 237.7,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 9584749.224,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "PRENATAL",
+    "description": "ONE A DAY Prenatal Gummies 120ct. 24cs.",
+    "netContents": "120 ct.",
+    "status": "Active",
+    "gtin": "16500568711",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 500,
+    "closureSizeMm": null,
+    "bottleMaterial": "PET",
+    "annualUnits": 3288739.968,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "PRENATAL",
+    "description": "ONE A DAY Prenatal Gummies 60ct. 24cs.",
+    "netContents": "60 ct.",
+    "status": "Active",
+    "gtin": "16500568704",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 250,
+    "closureSizeMm": null,
+    "bottleMaterial": "PET",
+    "annualUnits": 8882328.023999998,
     "sourceSheet": "Nutritionals - Data"
   },
   {
@@ -1240,7 +1598,38 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 237.7,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 10701667.32,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "SUPPLEMENTS",
+    "description": "ONE A DAY SLEEP WELL Capsules 30ct. 24cs.",
+    "netContents": "30 ct.",
+    "status": "Active",
+    "gtin": "16500599982",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 150,
+    "closureSizeMm": null,
+    "bottleMaterial": "PET",
+    "annualUnits": 0,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "SUPPLEMENTS",
+    "description": "ONE A DAY STRESS LESS Capsules 30ct. 24cs.",
+    "netContents": "30 ct.",
+    "status": "Active",
+    "gtin": "16500599999",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 150,
+    "closureSizeMm": null,
+    "bottleMaterial": "PET",
+    "annualUnits": 0,
     "sourceSheet": "Nutritionals - Data"
   },
   {
@@ -1254,7 +1643,38 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 500,
     "closureSizeMm": null,
+    "bottleMaterial": "PET",
     "annualUnits": 1515675.888,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "MENS",
+    "description": "ONE A DAY VitaCraves Mens Gummies 170ct. 24cs.",
+    "netContents": "170 ct.",
+    "status": "Active",
+    "gtin": "16500581680",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 625,
+    "closureSizeMm": null,
+    "bottleMaterial": "PET",
+    "annualUnits": 32417545.416,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "MENS",
+    "description": "ONE A DAY VitaCraves Mens Gummies 230ct. 24cs.",
+    "netContents": "230 ct.",
+    "status": "Active",
+    "gtin": "16500575771",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 750,
+    "closureSizeMm": null,
+    "bottleMaterial": "PET",
+    "annualUnits": 0,
     "sourceSheet": "Nutritionals - Data"
   },
   {
@@ -1268,7 +1688,23 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 250,
     "closureSizeMm": null,
+    "bottleMaterial": "PET",
     "annualUnits": 12915598.56,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "MENS",
+    "description": "ONE A DAY VitaCraves Mens Gummies 80ct. 24cs.",
+    "netContents": "80 ct.",
+    "status": "Active",
+    "gtin": "16500586845",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 250,
+    "closureSizeMm": null,
+    "bottleMaterial": "PET",
+    "annualUnits": 28180941.072,
     "sourceSheet": "Nutritionals - Data"
   },
   {
@@ -1282,7 +1718,23 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 625,
     "closureSizeMm": null,
+    "bottleMaterial": "PET",
     "annualUnits": 8969684.832,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "TEEN",
+    "description": "ONE A DAY VitaCraves Teen For Her Gummies 60ct. 24cs.",
+    "netContents": "60 ct.",
+    "status": "Active",
+    "gtin": "16500558187",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 250,
+    "closureSizeMm": null,
+    "bottleMaterial": "PET",
+    "annualUnits": 10483301.616,
     "sourceSheet": "Nutritionals - Data"
   },
   {
@@ -1296,7 +1748,38 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 625,
     "closureSizeMm": null,
+    "bottleMaterial": "PET",
     "annualUnits": 9500888.4,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "TEEN",
+    "description": "ONE A DAY VitaCraves Teen For Him Gummies 60ct. 24cs.",
+    "netContents": "60 ct.",
+    "status": "Active",
+    "gtin": "16500558194",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 250,
+    "closureSizeMm": null,
+    "bottleMaterial": "PET",
+    "annualUnits": 11094804,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "WOMENS",
+    "description": "ONE A DAY VitaCraves Womens Gummies 170ct. 24cs.",
+    "netContents": "170 ct.",
+    "status": "Active",
+    "gtin": "16500581512",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 625,
+    "closureSizeMm": null,
+    "bottleMaterial": "PET",
+    "annualUnits": 22218958.871999998,
     "sourceSheet": "Nutritionals - Data"
   },
   {
@@ -1310,6 +1793,82 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 750,
     "closureSizeMm": null,
+    "bottleMaterial": "PET",
+    "annualUnits": 0,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "WOMENS",
+    "description": "ONE A DAY VitaCraves Womens Gummies 40ct. 24cs.",
+    "netContents": "40 ct.",
+    "status": "Active",
+    "gtin": "16500577140",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 250,
+    "closureSizeMm": null,
+    "bottleMaterial": "PET",
+    "annualUnits": 8785566.792000001,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "WOMENS",
+    "description": "ONE A DAY VitaCraves Womens Gummies 80ct. 24cs.",
+    "netContents": "80 ct.",
+    "status": "Active",
+    "gtin": "16500586838",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 250,
+    "closureSizeMm": null,
+    "bottleMaterial": "PET",
+    "annualUnits": 27253714.919999998,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "WOMENS 50+",
+    "description": "ONE A DAY Womens 50+ Advanced Gummies 110ct. 24cs.",
+    "netContents": "110 ct.",
+    "status": "Active",
+    "gtin": "16500587361",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 500,
+    "closureSizeMm": null,
+    "bottleMaterial": "PET",
+    "annualUnits": 7149820.2,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "WOMENS 50+",
+    "description": "ONE A DAY Womens 50+ Advantage Tablets 300ct. Club Tray 20ct. SAMS",
+    "netContents": "300 ct.",
+    "status": "Active",
+    "gtin": "16500579793",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 648,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
+    "annualUnits": 0,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "WOMENS 50+",
+    "description": "ONE A DAY Womens 50+ Advantage Tablets 300ct. Club Tray 24ct. BJS/COSTCO",
+    "netContents": "300 ct.",
+    "status": "Active",
+    "gtin": "16500579793",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 648,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 0,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -1324,6 +1883,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 335.4,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 20507847.456,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -1338,6 +1898,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 548.81,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 13549342.703999998,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -1352,6 +1913,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 142,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 5483301.24,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -1366,6 +1928,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 237.7,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 24699596.039999995,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -1380,7 +1943,23 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 237.7,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 24302704.992,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "WOMENS",
+    "description": "ONE A DAY Womens Complete Tablets 200ct. 24cs.",
+    "netContents": "200 ct.",
+    "status": "Active",
+    "gtin": "16500595816",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 548.81,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
+    "annualUnits": 31063485.239999995,
     "sourceSheet": "Nutritionals - Data"
   },
   {
@@ -1394,6 +1973,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 648,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 0,
     "sourceSheet": "Nutritionals - Data"
   },
@@ -1408,7 +1988,53 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": null,
     "bottleSizeMl": 142,
     "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
     "annualUnits": 5392242.384,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "WOMENS",
+    "description": "ONE A DAY Womens Complete Tablets 60ct. 24cs.",
+    "netContents": "60 ct.",
+    "status": "Active",
+    "gtin": "16500595793",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 142,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
+    "annualUnits": 18743416.896,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "WOMENS",
+    "description": "ONE A DAY Womens Menopause Formula Tablets 50ct. 24cs.",
+    "netContents": "50 ct.",
+    "status": "Active",
+    "gtin": "16500541370",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 142,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
+    "annualUnits": 2311277.3039999995,
+    "sourceSheet": "Nutritionals - Data"
+  },
+  {
+    "brand": "ONE A DAY",
+    "subBrand": "WOMENS",
+    "description": "ONE A DAY Womens Petites Complete Tablets 160ct. 24cs.",
+    "netContents": "160 ct.",
+    "status": "Active",
+    "gtin": "16500545897",
+    "bottleDo": null,
+    "closureDo": null,
+    "bottleSizeMl": 237.7,
+    "closureSizeMm": null,
+    "bottleMaterial": "HDPE",
+    "annualUnits": 14332759.008000001,
     "sourceSheet": "Nutritionals - Data"
   },
   {
@@ -1422,6 +2048,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0002334",
     "bottleSizeMl": 41.5,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 69738.46500000001,
     "sourceSheet": "CC|SF - Data"
   },
@@ -1436,6 +2063,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0016332",
     "bottleSizeMl": 23.2,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 294228.338,
     "sourceSheet": "CC|SF - Data"
   },
@@ -1450,6 +2078,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0002590",
     "bottleSizeMl": 23.2,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 779995.942,
     "sourceSheet": "CC|SF - Data"
   },
@@ -1464,6 +2093,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0009223",
     "bottleSizeMl": 23.2,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 694791.264,
     "sourceSheet": "CC|SF - Data"
   },
@@ -1478,6 +2108,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0009223",
     "bottleSizeMl": 23.2,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 1614038.034,
     "sourceSheet": "CC|SF - Data"
   },
@@ -1492,6 +2123,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0009223",
     "bottleSizeMl": 23.2,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 3459432.8970000003,
     "sourceSheet": "CC|SF - Data"
   },
@@ -1506,6 +2138,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0009223",
     "bottleSizeMl": 23.2,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 1605564.126,
     "sourceSheet": "CC|SF - Data"
   },
@@ -1520,6 +2153,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0002334",
     "bottleSizeMl": null,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 3144356.776,
     "sourceSheet": "CC|SF - Data"
   },
@@ -1534,6 +2168,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0002334",
     "bottleSizeMl": null,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 1005087.171,
     "sourceSheet": "CC|SF - Data"
   },
@@ -1548,6 +2183,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0002314",
     "bottleSizeMl": 19.7,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 446154.16099999996,
     "sourceSheet": "CC|SF - Data"
   },
@@ -1562,6 +2198,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0002334",
     "bottleSizeMl": null,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 1313273.604,
     "sourceSheet": "CC|SF - Data"
   },
@@ -1576,6 +2213,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0016057",
     "bottleSizeMl": 13.1528,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 1595168.83,
     "sourceSheet": "CC|SF - Data"
   },
@@ -1590,6 +2228,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0016057",
     "bottleSizeMl": 13.1528,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 1377147.897,
     "sourceSheet": "CC|SF - Data"
   },
@@ -1604,6 +2243,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0016057",
     "bottleSizeMl": 13.1528,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 90783.174,
     "sourceSheet": "CC|SF - Data"
   },
@@ -1618,6 +2258,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0016009",
     "bottleSizeMl": 15,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 2072154,
     "sourceSheet": "SKU Traceability"
   },
@@ -1632,6 +2273,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0016009",
     "bottleSizeMl": 30,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 687378,
     "sourceSheet": "SKU Traceability"
   },
@@ -1646,6 +2288,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0016009",
     "bottleSizeMl": 15,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": 343618,
     "sourceSheet": "SKU Traceability"
   },
@@ -1660,6 +2303,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0016009",
     "bottleSizeMl": 15,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "SKU Traceability"
   },
@@ -1674,6 +2318,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0016009",
     "bottleSizeMl": 30,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "SKU Traceability"
   },
@@ -1688,6 +2333,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0016009",
     "bottleSizeMl": 30,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "SKU Traceability"
   },
@@ -1702,6 +2348,7 @@ export const SKU_PORTFOLIO: SkuPortfolioRow[] = [
     "closureDo": "D0016009",
     "bottleSizeMl": 30,
     "closureSizeMm": null,
+    "bottleMaterial": null,
     "annualUnits": null,
     "sourceSheet": "SKU Traceability"
   }
