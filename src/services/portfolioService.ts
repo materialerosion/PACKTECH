@@ -70,34 +70,40 @@ export function groupCaps(bottles: Bottle[]): CapGroup[] {
   return [...groups.values()];
 }
 
-const SIZE_TOLERANCE_ML = 0.6;
+// The sheet rounds some sizes differently from the drawings (237.745 vs 237 mL)
+const SIZE_TOLERANCE_ML = 1;
+
+/** Nominal finish size in mm from a neck finish such as "M33-SP400" or "28-400"; null if none. */
+export function finishSizeMm(neckFinish: string): number | null {
+  const match = neckFinish.match(/\d{2}/);
+  return match ? Number(match[0]) : null;
+}
+
+/** De-duplication key: GTIN without leading zeros (sheets differ), else the description. */
+function skuKey(row: SkuPortfolioRow): string {
+  return row.gtin?.replace(/^0+/, '') ?? row.description ?? '';
+}
 
 /**
- * SKUs from NA Packaging Category Portfolio that match a portfolio bottle.
- * Prefers Bottle Size (mL) when present; also matches closure Ø when listed.
+ * SKUs from NA Packaging Category Portfolio that match a portfolio bottle:
+ * Bottle Size (mL) must match, and the closure size and bottle resin must
+ * agree wherever the sheet lists them.
  */
 export function skusForBottle(bottle: Bottle, catalog: SkuPortfolioRow[] = SKU_PORTFOLIO): SkuPortfolioRow[] {
   const capacity = bottleNominalCapacity(bottle);
-  const closureMm = bottle.closure
-    ? Math.round(Math.max(bottle.closure.topDiameter, bottle.closure.bottomDiameter))
-    : null;
+  const finishMm = finishSizeMm(bottle.dimensions.neckFinish);
+  // Some SKUs are listed on more than one sheet
+  const seen = new Set<string>();
 
   return catalog.filter((row) => {
     if (row.status && /obsolete|inactive|cancel/i.test(row.status)) return false;
-
-    let sizeOk = false;
-    if (row.bottleSizeMl != null) {
-      sizeOk = Math.abs(row.bottleSizeMl - capacity) <= SIZE_TOLERANCE_ML;
-    }
-
-    let closureOk = true;
-    if (row.closureSizeMm != null && closureMm != null) {
-      closureOk = Math.abs(row.closureSizeMm - closureMm) <= 1.5;
-    }
-
-    // Require a size match when the sheet lists Bottle Size; otherwise no auto-link
-    if (row.bottleSizeMl == null) return false;
-    return sizeOk && closureOk;
+    if (row.bottleSizeMl == null || Math.abs(row.bottleSizeMl - capacity) > SIZE_TOLERANCE_ML) return false;
+    if (row.closureSizeMm != null && finishMm != null && row.closureSizeMm !== finishMm) return false;
+    if (row.bottleMaterial && row.bottleMaterial !== bottle.material) return false;
+    const key = skuKey(row);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
   });
 }
 
@@ -108,7 +114,7 @@ export function skusForCapGroup(group: CapGroup, bottles: Bottle[]): SkuPortfoli
   const out: SkuPortfolioRow[] = [];
   for (const bottle of linked) {
     for (const sku of skusForBottle(bottle)) {
-      const key = `${sku.gtin ?? ''}|${sku.bottleDo ?? ''}|${sku.closureDo ?? ''}|${sku.description ?? ''}`;
+      const key = skuKey(sku);
       if (seen.has(key)) continue;
       seen.add(key);
       out.push(sku);
